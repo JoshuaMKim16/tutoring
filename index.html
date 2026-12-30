@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>김민철 (Mincheol Kim) | 국제학교·AP 전문 수학·과학 과외</title>
+
+  <!-- 한글/영문 에디토리얼 타이포그래피: Pretendard + Newsreader -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'Apple SD Gothic Neo', 'sans-serif'],
+            serif: ['Newsreader', 'Georgia', 'serif'],
+          },
+          colors: {
+            paper: '#FAF9F6',
+            ink: '#1A1A1A',
+            muted: '#5C5C58',
+            line: '#E5E2DC',
+            forest: {
+              DEFAULT: '#1E3A34',
+              light: '#294D45',
+              tint: '#F0F4F2',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #FAF9F6;
+      color: #1A1A1A;
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      word-break: keep-all;
+    }
+    /* 미세한 에디토리얼 모달 애니메이션 */
+    @keyframes subtleFade {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .modal-panel {
+      animation: subtleFade 0.22s ease-out forwards;
+    }
+    /* 탭 활성 상태 */
+    .tab-btn.active {
+      background-color: #1E3A34;
+      color: #FAF9F6;
+      border-color: #1E3A34;
+    }
+  </style>
+</head>
+<body class="bg-paper text-ink selection:bg-forest selection:text-paper">
+
+  <!-- 상단 고정 심플 네비게이션 -->
+  <header class="sticky top-0 z-40 w-full bg-paper/90 backdrop-blur-sm border-b border-line">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+      <a href="#top" class="flex items-baseline gap-2.5 group">
+        <span class="font-bold text-ink tracking-tight text-base sm:text-lg">김민철</span>
+        <span class="font-serif italic text-muted text-sm hidden sm:inline group-hover:text-forest transition-colors">Mincheol Kim</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-muted">
+        <a href="#about" class="hover:text-ink transition-colors">소개</a>
+        <a href="#curriculum" class="hover:text-ink transition-colors">커리큘럼·이력</a>
+        <a href="#research" class="hover:text-ink transition-colors">연구·수상</a>
+      </nav>
+
+      <a href="#consult" class="px-4 py-2 rounded-full bg-forest hover:bg-forest-light text-paper text-xs sm:text-sm font-medium transition-colors">
+        상담 신청
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 1. Hero Section (에디토리얼 타이포그래피 중심) -->
+    <section class="border-b border-line">
+      <div class="max-w-5xl mx-auto px-5 sm:px-8 py-16 sm:py-24">
+        <p class="font-serif italic text-forest text-sm sm:text-base mb-5">
+          International School &amp; AP Mathematics · Biology Tutor
+        </p>
+
+        <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-ink leading-[1.28] sm:leading-[1.22] max-w-3xl mb-6">
+          스스로 변형 문제를 해결하는 힘을 기르는, 국제학교·AP 전문 수학·과학 과외
+        </h1>
+
+        <p class="text-base sm:text-lg text-muted leading-relaxed max-w-2xl mb-8">
+          홍콩중문대학교(CUHK) Biomedical Sciences(Computer Science 부전공) First Class Honours 졸업 · 현 경희대학교 치의학과 본과 2학년 김민철입니다.
+        </p>
+
+        <!-- 핵심 정보 태그 (절제된 1px 보더 스타일) -->
+        <div class="flex flex-wrap gap-2 mb-10 text-xs sm:text-sm text-ink/85">
+          <span class="px-3 py-1.5 rounded-full border border-line bg-white">2019.01~ 현재 (7년+ 경력)</span>
+          <span class="px-3 py-1.5 rounded-full border border-line bg-white">미국 3년 · 홍콩 4년 유학</span>
+          <span class="px-3 py-1.5 rounded-full border border-line bg-white">전 과목 영어 수업 (Bilingual)</span>
+          <span class="px-3 py-1.5 rounded-full border border-line bg-white">서울(동대문구) · 온라인/오프라인</span>
+        </div>
+
+        <!-- CTA 버튼 -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+          <a href="#consult" class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-forest hover:bg-forest-light text-paper text-sm sm:text-base font-medium transition-colors">
+            사전 상담 신청하기
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+            </svg>
+          </a>
+          <a href="#curriculum" class="inline-flex items-center justify-center px-7 py-3.5 rounded-full border border-ink/20 hover:border-ink text-ink text-sm sm:text-base font-medium transition-colors">
+            수업 커리큘럼 보기
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 소개 & 학력 / 유학 배경 -->
+    <section id="about" class="border-b border-line">
+      <div class="max-w-5xl mx-auto px-5 sm:px-8 py-16 sm:py-20">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12">
+          <!-- 좌측 섹션 라벨 -->
+          <div class="md:col-span-4">
+            <p class="font-serif italic text-forest text-sm mb-1.5">01. About &amp; Education</p>
+            <h2 class="text-2xl font-bold text-ink tracking-tight">소개 및 학력</h2>
+          </div>
+
+          <!-- 우측 콘텐츠 -->
+          <div class="md:col-span-8 space-y-8">
+            <p class="text-base sm:text-[17px] leading-[1.85] text-ink/90">
+              안녕하십니까. 홍콩중문대학교 Biomedical Sciences (minor in Computer Science)를 First Class Honours로 졸업하고 경희대학교 치과대학 본과 2학년에 재학 중인 김민철입니다. 고등학교 졸업 후 2019년 1월부터 현재까지 꾸준히 국내 및 해외 거주 국제학교 학생을 대상으로 과외를 진행하였습니다.
+            </p>
+
+            <!-- 학력 리스트 -->
+            <div class="pt-6 border-t border-line space-y-5">
+              <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+                <div>
+                  <span class="inline-block text-xs font-semibold text-forest bg-forest-tint px-2 py-0.5 rounded mr-2">現</span>
+                  <span class="font-semibold text-ink text-base">경희대학교 치의학과</span>
+                </div>
+                <span class="text-sm text-muted">본과 2학년 재학 중</span>
+              </div>
+
+              <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+                <div>
+                  <span class="inline-block text-xs font-semibold text-muted bg-line/60 px-2 py-0.5 rounded mr-2">前</span>
+                  <span class="font-semibold text-ink text-base">The Chinese University of Hong Kong (CUHK)</span>
+                  <p class="text-sm text-muted mt-1 sm:ml-8">
+                    Major: Biomedical Sciences / Minor: Computer Science
+                  </p>
+                </div>
+                <span class="text-sm font-medium text-forest shrink-0">First Class Honours 졸업</span>
+              </div>
+
+              <div class="pt-4 border-t border-line/70 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted">
+                <span><strong class="text-ink font-medium">유학 경험:</strong> 미국 3년, 홍콩 4년</span>
+                <span><strong class="text-ink font-medium">생년:</strong> 1999년생 (만 27세)</span>
+              </div>
+            </div>
+
+            <!-- 공인 성적 (깔끔한 1줄 텍스트/칩 형태) -->
+            <div class="pt-6 border-t border-line">
+              <h3 class="text-xs font-semibold uppercase tracking-wider text-muted mb-3">Standardized Scores &amp; AP</h3>
+              <div class="flex flex-wrap gap-2 text-sm">
+                <span class="px-3 py-1 rounded-md bg-white border border-line text-ink">AP Biology <strong class="text-forest">5</strong></span>
+                <span class="px-3 py-1 rounded-md bg-white border border-line text-ink">AP Calculus AB <strong class="text-forest">5</strong></span>
+                <span class="px-3 py-1 rounded-md bg-white border border-line text-ink">AP Calculus BC <strong class="text-forest">5</strong></span>
+                <span class="px-3 py-1 rounded-md bg-white border border-line text-ink">AP Microeconomics <strong class="text-forest">5</strong></span>
+                <span class="px-3 py-1 rounded-md bg-white border border-line text-ink">TOEFL <strong class="text-forest">110</strong></span>
+                <span class="px-3 py-1 rounded-md bg-white border border-line text-ink">TOEIC <strong class="text-forest">990</strong></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 수업 철학 & 맞춤형 전략 -->
+    <section class="border-b border-line bg-white">
+      <div class="max-w-5xl mx-auto px-5 sm:px-8 py-16 sm:py-20">
+        <div class="mb-12">
+          <p class="font-serif italic text-forest text-sm mb-1.5">02. Teaching Philosophy</p>
+          <h2 class="text-2xl sm:text-3xl font-bold text-ink tracking-tight">수업 철학 및 맞춤형 전략</h2>
+        </div>
+
+        <!-- 에디토리얼 3단 레이아웃 -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10 pb-12 border-b border-line">
+          <div>
+            <h3 class="text-lg font-bold text-ink mb-3 flex items-center gap-2">
+              <span class="font-serif italic text-forest text-base">i.</span> 핵심 철학
+            </h3>
+            <p class="text-sm sm:text-[15px] text-muted leading-relaxed">
+              학생에게 바라는 가장 중요한 한 가지는 <strong class="text-ink font-semibold">스스로 배우고자 하는 의지</strong>입니다. 단순히 정답을 알려주거나 공식을 암기시키는 수업이 아닌, 개념을 정확하게 이해하고 스스로 변형 문제까지 해결할 수 있는 능력을 기릅니다.
+            </p>
+          </div>
+
+          <div>
+            <h3 class="text-lg font-bold text-ink mb-3 flex items-center gap-2">
+              <span class="font-serif italic text-forest text-base">ii.</span> 체계적 학습 사이클
+            </h3>
+            <ol class="text-sm sm:text-[15px] text-muted leading-relaxed space-y-2">
+              <li><strong class="text-ink font-medium">1. 개념 이해:</strong> 핵심 원리를 정확히 파악</li>
+              <li><strong class="text-ink font-medium">2. 내용 정리:</strong> 필수 암기 사항 및 주요 개념 체계화</li>
+              <li><strong class="text-ink font-medium">3. 유형 풀이:</strong> 다양한 문제로 접근법·응용력 강화</li>
+              <li><strong class="text-ink font-medium">4. 점검 관리:</strong> 주기적 Quiz로 성취도 및 Deadline 관리</li>
+            </ol>
+          </div>
+
+          <div>
+            <h3 class="text-lg font-bold text-ink mb-3 flex items-center gap-2">
+              <span class="font-serif italic text-forest text-base">iii.</span> 시험별 맞춤 전략
+            </h3>
+            <div class="text-sm sm:text-[15px] text-muted leading-relaxed space-y-3">
+              <p><strong class="text-ink font-medium">SAT:</strong> 장기적인 계획 아래 꾸준히 실력을 쌓아 안정적인 고득점을 만드는 전략.</p>
+              <p><strong class="text-ink font-medium">AP &amp; 학교 내신:</strong> 제한된 시간 안에 방대한 내용을 효율적으로 정리하며, 암기 영역과 원리 이해 영역을 명확히 구분해 최대 성취도 달성.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 수업 언어 안내 -->
+        <div class="pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm">
+          <span class="text-muted">수업 언어 (Instruction Language)</span>
+          <span class="font-medium text-ink">전 과목 영어로 수업 진행 <span class="text-forest">(Bilingual, 요청 시 한국어 병행 가능)</span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 지도 과목 & 경력 타임라인 -->
+    <section id="curriculum" class="border-b border-line">
+      <div class="max-w-5xl mx-auto px-5 sm:px-8 py-16 sm:py-20">
+        <div class="mb-10">
+          <p class="font-serif italic text-forest text-sm mb-1.5">03. Curriculum &amp; Experience</p>
+          <h2 class="text-2xl sm:text-3xl font-bold text-ink tracking-tight">지도 과목 및 경력</h2>
+        </div>
+
+        <!-- 희망 교습 과목 강조 바 -->
+        <div class="p-6 rounded-xl bg-forest text-paper mb-10">
+          <p class="text-xs uppercase tracking-wider text-paper/75 mb-2">Primary Focus Subjects (주요 희망 교습 과목)</p>
+          <p class="text-base sm:text-lg font-medium leading-relaxed">
+            Algebra · Algebra 2 · AP Precalculus · AP Calculus AB · AP Calculus BC · AP Biology
+          </p>
+        </div>
+
+        <!-- 탭 전환 UI (전체 지도 가능 과목 / 경력 타임라인) -->
+        <div class="flex gap-2 mb-8">
+          <button type="button" data-tab="subjects" class="tab-btn active px-5 py-2.5 rounded-full border border-line text-sm font-medium transition-colors">
+            전체 지도 가능 과목
+          </button>
+          <button type="button" data-tab="career" class="tab-btn px-5 py-2.5 rounded-full border border-line bg-white text-ink hover:border-ink/40 text-sm font-medium transition-colors">
+            주요 경력 타임라인
+          </button>
+        </div>
+
+        <!-- 탭 패널 1: 전체 지도 가능 과목 -->
+        <div id="tab-subjects" class="tab-panel divide-y divide-line border-t border-b border-line">
+          <div class="py-5 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-4">
+            <h3 class="sm:col-span-3 font-semibold text-ink text-sm sm:text-base">AP / 고등 과정</h3>
+            <p class="sm:col-span-9 text-sm sm:text-base text-muted leading-relaxed">
+              AP Precalculus, AP Calculus AB/BC, AP Biology, Algebra 1/2, Precalculus, Physics, Chemistry, English 9, 10
+            </p>
+          </div>
+          <div class="py-5 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-4">
+            <h3 class="sm:col-span-3 font-semibold text-ink text-sm sm:text-base">시험 대비</h3>
+            <p class="sm:col-span-9 text-sm sm:text-base text-muted leading-relaxed">
+              SAT Math, SSAT Math, 국제학교 내신 및 AP 시험 대비, TOEIC, 영어회화
+            </p>
+          </div>
+          <div class="py-5 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-4">
+            <h3 class="sm:col-span-3 font-semibold text-ink text-sm sm:text-base">중등 / 초등</h3>
+            <p class="sm:col-span-9 text-sm sm:text-base text-muted leading-relaxed">
+              Middle School English, British Curriculum Year 5·6 Mathematics, Junior Boarding School 준비 초등 수학
+            </p>
+          </div>
+        </div>
+
+        <!-- 탭 패널 2: 경력 타임라인 -->
+        <div id="tab-career" class="tab-panel hidden divide-y divide-line border-t border-b border-line">
+          <div class="py-5 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4">
+            <span class="sm:col-span-3 font-serif text-forest text-sm sm:text-base">2019.01 – 현재</span>
+            <div class="sm:col-span-9">
+              <p class="font-semibold text-ink text-sm sm:text-base">국내·해외 거주 국제학교 학생 대상 과외 (Bilingual)</p>
+              <p class="text-sm text-muted mt-0.5">AP, SAT/SSAT Math, 국제학교 내신 수학·과학·영어 1:1 맞춤형 지도</p>
+            </div>
+          </div>
+          <div class="py-5 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4">
+            <span class="sm:col-span-3 font-serif text-forest text-sm sm:text-base">2022.05 – 2023.08</span>
+            <div class="sm:col-span-9">
+              <p class="font-semibold text-ink text-sm sm:text-base">Rapany Education 국제학교 학생 담당 강사</p>
+            </div>
+          </div>
+          <div class="py-5 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4">
+            <span class="sm:col-span-3 font-serif text-forest text-sm sm:text-base">2022.09 – 2026.02</span>
+            <div class="sm:col-span-9">
+              <p class="font-semibold text-ink text-sm sm:text-base">Bioinformatics Research Team 학생 연구원 (논문 1)</p>
+            </div>
+          </div>
+          <div class="py-5 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4">
+            <span class="sm:col-span-3 font-serif text-forest text-sm sm:text-base">2024.01 – 2026.01</span>
+            <div class="sm:col-span-9">
+              <p class="font-semibold text-ink text-sm sm:text-base">AI and Metaverse Learning Research Team 학생 연구원 (논문 2)</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 연구 논문 & 주요 수상/장학 내역 -->
+    <section id="research" class="border-b border-line bg-white">
+      <div class="max-w-5xl mx-auto px-5 sm:px-8 py-16 sm:py-20">
+        <div class="mb-12">
+          <p class="font-serif italic text-forest text-sm mb-1.5">04. Publications &amp; Honours</p>
+          <h2 class="text-2xl sm:text-3xl font-bold text-ink tracking-tight">연구 논문 및 수상·장학 내역</h2>
+        </div>
+
+        <!-- 연구 논문 -->
+        <div class="mb-12">
+          <h3 class="text-sm font-semibold uppercase tracking-wider text-muted mb-4">Publications</h3>
+          <div class="divide-y divide-line border-t border-b border-line">
+            <div class="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <p class="text-sm sm:text-base text-ink font-medium">
+                1. Kim JM et al., (2026) — <span class="text-muted font-normal">Bioinformatics Research</span>
+              </p>
+              <a href="https://doi.org/10.3390/informatics13010013" target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center gap-1 text-sm text-forest hover:underline underline-offset-4 shrink-0">
+                DOI 논문 보기
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                </svg>
+              </a>
+            </div>
+            <div class="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <p class="text-sm sm:text-base text-ink font-medium">
+                2. Wong BSH, Kim JM, et al., (2026) — <span class="text-muted font-normal">AI &amp; Metaverse Learning Research</span>
+              </p>
+              <a href="https://arxiv.org/abs/2508.10541" target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center gap-1 text-sm text-forest hover:underline underline-offset-4 shrink-0">
+                arXiv 논문 보기
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 주요 수상 및 장학 내역 (접기/펼치기 지원) -->
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-sm font-semibold uppercase tracking-wider text-muted">Honours &amp; Scholarships (CUHK &amp; External)</h3>
+            <span class="text-xs text-muted">총 11건</span>
+          </div>
+
+          <ul id="awardsList" class="divide-y divide-line border-t border-b border-line text-sm sm:text-[15px] text-ink/90">
+            <li class="py-3 flex justify-between gap-4"><span>College Head’s List 2025/26</span><span class="text-muted shrink-0">CUHK</span></li>
+            <li class="py-3 flex justify-between gap-4"><span>Department/Programme Scholarships 2025/26</span><span class="text-muted shrink-0">CUHK</span></li>
+            <li class="py-3 flex justify-between gap-4"><span>Dean’s List 2024-25</span><span class="text-muted shrink-0">CUHK</span></li>
+            <li class="py-3 flex justify-between gap-4"><span>Kong E Suen Memorial Scholarship 2024/25</span><span class="text-muted shrink-0">CUHK</span></li>
+            <!-- 접힘 영역 -->
+            <li class="award-extra hidden py-3 flex justify-between gap-4"><span>College Certificate of Academic Merit 2024/25</span><span class="text-muted shrink-0">CUHK</span></li>
+            <li class="award-extra hidden py-3 flex justify-between gap-4"><span>Overseas Student Scholarship</span><span class="text-muted shrink-0 text-right">South Korea Hwaseong Scholarship Committee</span></li>
+            <li class="award-extra hidden py-3 flex justify-between gap-4"><span>Academic Excellence Scholarship for Non-local Fee-paying Students</span><span class="text-muted shrink-0">CUHK</span></li>
+            <li class="award-extra hidden py-3 flex justify-between gap-4"><span>College Head’s List 2023/24</span><span class="text-muted shrink-0">CUHK</span></li>
+            <li class="award-extra hidden py-3 flex justify-between gap-4"><span>Department/Programme Scholarships 2023/24</span><span class="text-muted shrink-0">CUHK</span></li>
+            <li class="award-extra hidden py-3 flex justify-between gap-4"><span>Lo Kwee-Seong Biomedical Research Fund Academic Prize</span><span class="text-muted shrink-0">CUHK</span></li>
+            <li class="award-extra hidden py-3 flex justify-between gap-4"><span>Dean’s List 2022-23</span><span class="text-muted shrink-0">CUHK</span></li>
+          </ul>
+
+          <button type="button" id="toggleAwardsBtn"
+            class="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-forest hover:underline underline-offset-4">
+            <span>수상 및 장학 내역 7건 더 보기</span>
+            <svg id="toggleAwardsIcon" class="w-4 h-4 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. 사전 상담 신청 폼 -->
+    <section id="consult" class="py-16 sm:py-24 px-5 sm:px-8 max-w-3xl mx-auto">
+      <div class="mb-10">
+        <p class="font-serif italic text-forest text-sm mb-1.5">05. Consultation Request</p>
+        <h2 class="text-2xl sm:text-3xl font-bold text-ink tracking-tight">사전 상담 신청</h2>
+        <p class="text-muted text-sm sm:text-base mt-2 leading-relaxed">
+          학생의 현재 상황과 목표를 간단히 남겨주시면, 확인 후 맞춤형 학습 계획과 함께 빠르게 회신드리겠습니다.
+        </p>
+      </div>
+
+      <form id="consultationForm" class="bg-white rounded-2xl p-6 sm:p-10 border border-line space-y-6" novalidate>
+        <!-- 학부모님 성함 / 연락처 -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div>
+            <label for="parentName" class="block text-sm font-medium text-ink mb-1.5">
+              학부모님 성함 <span class="text-red-600">*</span>
+            </label>
+            <input type="text" id="parentName" name="parentName" required placeholder="예: 박OO 어머니"
+              class="w-full px-4 py-3 rounded-lg border border-line bg-paper/50 text-ink text-sm focus:outline-none focus:border-forest focus:bg-white transition-colors" />
+          </div>
+          <div>
+            <label for="contact" class="block text-sm font-medium text-ink mb-1.5">
+              연락처 (이메일 / 전화번호 / 카톡 ID) <span class="text-red-600">*</span>
+            </label>
+            <input type="text" id="contact" name="contact" required placeholder="예: 010-1234-5678 또는 이메일"
+              class="w-full px-4 py-3 rounded-lg border border-line bg-paper/50 text-ink text-sm focus:outline-none focus:border-forest focus:bg-white transition-colors" />
+          </div>
+        </div>
+
+        <!-- 학생 학년 및 현재 재학 학교 -->
+        <div>
+          <label for="studentSchool" class="block text-sm font-medium text-ink mb-1.5">
+            학생 학년 및 재학 학교 (국제학교/보딩 등) <span class="text-red-600">*</span>
+          </label>
+          <input type="text" id="studentSchool" name="studentSchool" required placeholder="예: G10 / OOO International School"
+            class="w-full px-4 py-3 rounded-lg border border-line bg-paper/50 text-ink text-sm focus:outline-none focus:border-forest focus:bg-white transition-colors" />
+        </div>
+
+        <!-- 희망 과목 (체크박스) -->
+        <div>
+          <span class="block text-sm font-medium text-ink mb-2">
+            희망 과목 (복수 선택 가능) <span class="text-red-600">*</span>
+          </span>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-sm">
+            <label class="flex items-center gap-2 px-3 py-2.5 rounded-lg border border-line bg-paper/40 cursor-pointer hover:border-forest/50 transition-colors">
+              <input type="checkbox" name="subjects" value="Algebra / Algebra 2" class="accent-forest w-4 h-4" />
+              <span>Algebra / Algebra 2</span>
+            </label>
+            <label class="flex items-center gap-2 px-3 py-2.5 rounded-lg border border-line bg-paper/40 cursor-pointer hover:border-forest/50 transition-colors">
+              <input type="checkbox" name="subjects" value="AP Precalculus" class="accent-forest w-4 h-4" />
+              <span>AP Precalculus</span>
+            </label>
+            <label class="flex items-center gap-2 px-3 py-2.5 rounded-lg border border-line bg-paper/40 cursor-pointer hover:border-forest/50 transition-colors">
+              <input type="checkbox" name="subjects" value="AP Calculus AB/BC" class="accent-forest w-4 h-4" />
+              <span>AP Calculus AB/BC</span>
+            </label>
+            <label class="flex items-center gap-2 px-3 py-2.5 rounded-lg border border-line bg-paper/40 cursor-pointer hover:border-forest/50 transition-colors">
+              <input type="checkbox" name="subjects" value="AP Biology" class="accent-forest w-4 h-4" />
+              <span>AP Biology</span>
+            </label>
+            <label class="flex items-center gap-2 px-3 py-2.5 rounded-lg border border-line bg-paper/40 cursor-pointer hover:border-forest/50 transition-colors">
+              <input type="checkbox" name="subjects" value="SAT / SSAT Math" class="accent-forest w-4 h-4" />
+              <span>SAT / SSAT Math</span>
+            </label>
+            <label class="flex items-center gap-2 px-3 py-2.5 rounded-lg border border-line bg-paper/40 cursor-pointer hover:border-forest/50 transition-colors">
+              <input type="checkbox" name="subjects" value="기타" class="accent-forest w-4 h-4" />
+              <span>기타</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- 수업 방식 & 희망 수업 언어 -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div>
+            <label for="lessonFormat" class="block text-sm font-medium text-ink mb-1.5">수업 방식</label>
+            <select id="lessonFormat" name="lessonFormat"
+              class="w-full px-4 py-3 rounded-lg border border-line bg-paper/50 text-ink text-sm focus:outline-none focus:border-forest focus:bg-white transition-colors">
+              <option value="온라인">온라인</option>
+              <option value="오프라인 (서울 지역)">오프라인 (서울 지역)</option>
+              <option value="미정 (상담 후 결정)">미정 (상담 후 결정)</option>
+            </select>
+          </div>
+          <div>
+            <label for="lessonLanguage" class="block text-sm font-medium text-ink mb-1.5">희망 수업 언어</label>
+            <select id="lessonLanguage" name="lessonLanguage"
+              class="w-full px-4 py-3 rounded-lg border border-line bg-paper/50 text-ink text-sm focus:outline-none focus:border-forest focus:bg-white transition-colors">
+              <option value="영어 (English)">영어 (English)</option>
+              <option value="한국어 병행 (Bilingual)">한국어 병행 (Bilingual)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- 현재 성적대 및 목표 점수/Deadline -->
+        <div>
+          <label for="goal" class="block text-sm font-medium text-ink mb-1.5">
+            현재 성적대 및 목표 점수 / Deadline
+          </label>
+          <input type="text" id="goal" name="goal" placeholder="예: 현재 학교 내신 B+, 내년 5월 AP 시험 5점 목표"
+            class="w-full px-4 py-3 rounded-lg border border-line bg-paper/50 text-ink text-sm focus:outline-none focus:border-forest focus:bg-white transition-colors" />
+        </div>
+
+        <!-- 학생의 학습 성향 및 고민 -->
+        <div>
+          <label for="concerns" class="block text-sm font-medium text-ink mb-1.5">
+            학생의 학습 성향 및 상담 시 나누고 싶은 고민
+          </label>
+          <textarea id="concerns" name="concerns" rows="4"
+            placeholder="예: 개념 이해는 빠른 편이나 응용·변형 문제에서 자주 막힙니다. 주당 희망 수업 횟수나 가능 요일도 함께 적어주시면 더욱 정확한 상담이 가능합니다."
+            class="w-full px-4 py-3 rounded-lg border border-line bg-paper/50 text-ink text-sm focus:outline-none focus:border-forest focus:bg-white transition-colors resize-none"></textarea>
+        </div>
+
+        <!-- 에러 메시지 -->
+        <div id="formError" class="hidden p-3.5 rounded-lg bg-red-50 border border-red-200 text-red-700 text-sm"></div>
+
+        <!-- 제출 버튼 -->
+        <button type="submit"
+          class="w-full py-3.5 rounded-full bg-forest hover:bg-forest-light text-paper font-medium text-sm sm:text-base transition-colors">
+          사전 상담 신청서 제출하기
+        </button>
+
+        <p class="text-center text-xs text-muted">
+          작성하신 내용은 상담 진행 및 커리큘럼 안내 목적으로만 사용됩니다.
+        </p>
+      </form>
+    </section>
+  </main>
+
+  <!-- 7. 푸터 -->
+  <footer class="border-t border-line bg-paper py-10 px-5 sm:px-8 text-center text-xs sm:text-sm text-muted">
+    <p class="text-ink font-medium">김민철 (Mincheol Kim) · 서울 동대문구 / 온라인·오프라인</p>
+    <p class="mt-1.5">© 2026 All rights reserved.</p>
+  </footer>
+
+  <!-- 데모 확인용 모달 (Gmail → AI 요약 → Notion DB 자동화 연동) -->
+  <div id="resultModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-ink/50 backdrop-blur-[2px]">
+    <div class="modal-panel bg-white rounded-2xl max-w-xl w-full max-h-[88vh] overflow-y-auto p-6 sm:p-8 border border-line shadow-xl">
+      <div class="flex items-start justify-between gap-4 mb-5">
+        <div>
+          <p class="font-serif italic text-forest text-sm mb-1">Submitted</p>
+          <h3 class="text-xl font-bold text-ink">사전 상담 신청이 접수되었습니다.</h3>
+          <p class="text-sm text-muted mt-1">아래는 Gmail → AI 에이전트 → Notion DB 자동화용 이메일 원문입니다.</p>
+        </div>
+        <button id="closeModalBtn" type="button" class="p-1.5 text-muted hover:text-ink transition-colors" aria-label="닫기">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <pre id="emailPreview" class="bg-paper border border-line rounded-xl p-4 text-xs sm:text-[13px] text-ink leading-relaxed whitespace-pre-wrap font-mono overflow-x-auto mb-5"></pre>
+
+      <div class="flex flex-col sm:flex-row gap-2.5">
+        <button id="copyPreviewBtn" type="button"
+          class="flex-1 py-2.5 px-4 rounded-full border border-forest text-forest hover:bg-forest-tint text-sm font-medium transition-colors">
+          이메일 원문 복사하기
+        </button>
+        <button id="confirmModalBtn" type="button"
+          class="flex-1 py-2.5 px-4 rounded-full bg-forest hover:bg-forest-light text-paper text-sm font-medium transition-colors">
+          확인
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 인터랙션 스크립트 -->
+  <script>
+    // 1. 탭 전환 (전체 지도 가능 과목 / 주요 경력 타임라인)
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+
+    tabBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-tab');
+        tabBtns.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        tabPanels.forEach((panel) => {
+          panel.classList.toggle('hidden', panel.id !== `tab-${target}`);
+        });
+      });
+    });
+
+    // 2. 수상 및 장학 내역 접기/펼치기
+    const toggleAwardsBtn = document.getElementById('toggleAwardsBtn');
+    const toggleAwardsIcon = document.getElementById('toggleAwardsIcon');
+    const extraAwards = document.querySelectorAll('.award-extra');
+    let awardsExpanded = false;
+
+    toggleAwardsBtn.addEventListener('click', () => {
+      awardsExpanded = !awardsExpanded;
+      extraAwards.forEach((el) => el.classList.toggle('hidden', !awardsExpanded));
+      toggleAwardsBtn.querySelector('span').textContent = awardsExpanded
+        ? '접기'
+        : '수상 및 장학 내역 7건 더 보기';
+      toggleAwardsIcon.style.transform = awardsExpanded ? 'rotate(180deg)' : 'rotate(0deg)';
+    });
+
+    // 3. 사전 상담 신청 폼 제출 및 자동화 이메일 미리보기 모달
+    const form = document.getElementById('consultationForm');
+    const formError = document.getElementById('formError');
+    const resultModal = document.getElementById('resultModal');
+    const emailPreview = document.getElementById('emailPreview');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const confirmModalBtn = document.getElementById('confirmModalBtn');
+    const copyPreviewBtn = document.getElementById('copyPreviewBtn');
+
+    function showError(msg) {
+      formError.textContent = msg;
+      formError.classList.remove('hidden');
+    }
+
+    function hideError() {
+      formError.textContent = '';
+      formError.classList.add('hidden');
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      hideError();
+
+      const parentName = document.getElementById('parentName').value.trim();
+      const contact = document.getElementById('contact').value.trim();
+      const studentSchool = document.getElementById('studentSchool').value.trim();
+      const selectedSubjects = Array.from(document.querySelectorAll('input[name="subjects"]:checked'))
+        .map((el) => el.value);
+      const lessonFormat = document.getElementById('lessonFormat').value;
+      const lessonLanguage = document.getElementById('lessonLanguage').value;
+      const goal = document.getElementById('goal').value.trim() || '(미기재)';
+      const concerns = document.getElementById('concerns').value.trim() || '(미기재)';
+
+      if (!parentName || !contact || !studentSchool) {
+        showError('학부모님 성함, 연락처, 학생 학년 및 재학 학교를 입력해 주세요.');
+        return;
+      }
+      if (selectedSubjects.length === 0) {
+        showError('희망 과목을 최소 1개 이상 선택해 주세요.');
+        return;
+      }
+
+      const today = new Date().toLocaleDateString('ko-KR', {
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+      });
+
+      const emailSubject = `[과외상담신청] ${studentSchool} / ${selectedSubjects.join(', ')} (${parentName})`;
+      const emailBody = `제목: ${emailSubject}
+신청일: ${today}
+----------------------------------------
+[학부모 정보]
+- 성함: ${parentName}
+- 연락처: ${contact}
+
+[학생 및 수업 정보]
+- 학년 / 재학 학교: ${studentSchool}
+- 희망 과목: ${selectedSubjects.join(', ')}
+- 수업 방식: ${lessonFormat}
+- 희망 수업 언어: ${lessonLanguage}
+- 현재 성적대 및 목표 / Deadline: ${goal}
+
+[학생 성향 및 상담 고민]
+${concerns}
+----------------------------------------
+* Make.com / n8n AI 에이전트 → Notion DB 자동 등록용 원문`;
+
+      /* =========================================================================
+       * [실제 이메일 전송 연동 위치]
+       * 배포 시 Formspree 또는 EmailJS 연동 코드의 주석을 해제하세요.
+       *
+       * 방법 1) Formspree
+       * await fetch('https://formspree.io/f/YOUR_FORM_ID', {
+       *   method: 'POST',
+       *   headers: { 'Content-Type': 'application/json' },
+       *   body: JSON.stringify({ _subject: emailSubject, message: emailBody })
+       * });
+       *
+       * 방법 2) EmailJS
+       * emailjs.send('YOUR_SERVICE_ID', 'YOUR_TEMPLATE_ID', {
+       *   subject: emailSubject,
+       *   message: emailBody,
+       *   parent_name: parentName,
+       *   contact: contact
+       * });
+       * ========================================================================= */
+
+      emailPreview.textContent = emailBody;
+      resultModal.classList.remove('hidden');
+      resultModal.classList.add('flex');
+      form.reset();
+    });
+
+    function closeModal() {
+      resultModal.classList.add('hidden');
+      resultModal.classList.remove('flex');
+      copyPreviewBtn.textContent = '이메일 원문 복사하기';
+    }
+
+    closeModalBtn.addEventListener('click', closeModal);
+    confirmModalBtn.addEventListener('click', closeModal);
+    resultModal.addEventListener('click', (e) => {
+      if (e.target === resultModal) closeModal();
+    });
+
+    // 원클릭 복사 (iframe 환경 호환)
+    copyPreviewBtn.addEventListener('click', () => {
+      const textarea = document.createElement('textarea');
+      textarea.value = emailPreview.textContent;
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        copyPreviewBtn.textContent = '복사되었습니다';
+        setTimeout(() => {
+          copyPreviewBtn.textContent = '이메일 원문 복사하기';
+        }, 2000);
+      } catch (err) {
+        copyPreviewBtn.textContent = '복사 실패';
+      }
+      document.body.removeChild(textarea);
+    });
+  </script>
+</body>
+</html>
