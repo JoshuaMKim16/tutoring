@@ -98,7 +98,7 @@
 
             <p class="text-base sm:text-lg text-muted leading-relaxed max-w-2xl mb-8">
               <strong class="font-bold text-ink">현 경희대학교 치의학과 본과 2학년 김민철입니다.</strong><br />
-              홍콩중문대학교(CUHK) Biomedical Sciences(Computer Science 부전공) First Class Honours 졸업
+              홍콩중문대학교(CUHK, QS #18) Biomedical Sciences(Computer Science 부전공) First Class Honours (최우등) 졸업
             </p>
 
             <!-- 핵심 정보 태그 (절제된 1px 보더 스타일) -->
@@ -112,7 +112,7 @@
             <!-- CTA 버튼 -->
             <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
               <a href="#consult" class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-forest hover:bg-forest-light text-paper text-sm sm:text-base font-medium transition-colors">
-                사전 상담 신청하기
+                상담 신청하기
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
                 </svg>
@@ -145,7 +145,7 @@
           <!-- 우측 콘텐츠 -->
           <div class="md:col-span-8 space-y-8">
             <p class="text-base sm:text-[17px] leading-[1.85] text-ink/90">
-              안녕하십니까. <strong class="font-bold text-ink">경희대학교 치과대학 본과 2학년</strong>에 재학 중이며, <strong class="font-semibold text-ink">홍콩중문대학교 Biomedical Sciences (minor in Computer Science)</strong>를 First Class Honours로 졸업한 김민철입니다. 고등학교 졸업 후 2019년 1월부터 현재까지 꾸준히 국내 및 해외 거주 국제학교 학생을 대상으로 과외를 진행하였습니다.
+              안녕하십니까. <strong class="font-bold text-ink">경희대학교 치과대학 본과 2학년</strong>에 재학 중이며, <strong class="font-semibold text-ink">홍콩중문대학교(CUHK, QS #18) Biomedical Sciences (minor in Computer Science)</strong>를 First Class Honours (최우등)로 졸업한 김민철입니다. 고등학교 졸업 후 2019년 1월부터 현재까지 꾸준히 국내 및 해외 거주 국제학교 학생을 대상으로 과외를 진행하였습니다.
             </p>
 
             <!-- 학력 리스트 -->
@@ -166,7 +166,7 @@
                     Major: Biomedical Sciences / Minor: Computer Science
                   </p>
                 </div>
-                <span class="text-sm font-medium text-muted shrink-0">First Class Honours 졸업</span>
+                <span class="text-sm font-medium text-muted shrink-0">First Class Honours (최우등) 졸업</span>
               </div>
 
               <div class="pt-4 border-t border-line/70 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted">
@@ -399,11 +399,63 @@
       </div>
     </section>
 
-    <!-- 6. 사전 상담 신청 폼 -->
+    <!-- 5.5. 수업 가능 시간 (Availability Table) -->
+    <section id="availability" class="border-b border-line bg-paper">
+      <div class="max-w-5xl mx-auto px-5 sm:px-8 py-16 sm:py-20">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div>
+            <p class="font-serif italic text-forest text-sm mb-1.5">Availability</p>
+            <h2 class="text-2xl sm:text-3xl font-bold text-ink tracking-tight">수업 가능 시간</h2>
+            <p class="text-muted text-sm sm:text-base mt-2">
+              한국 시간(KST) 기준입니다. <span class="text-ink font-medium">가능</span> 또는 <span class="text-ink font-medium">조율</span> 칸을 클릭하면 아래 상담 신청서에 자동으로 입력됩니다.
+            </p>
+          </div>
+          <!-- 범례 -->
+          <div class="flex flex-wrap items-center gap-3 text-xs sm:text-sm text-muted shrink-0">
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-forest"></span>가능
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>조율
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-line"></span>마감
+            </span>
+          </div>
+        </div>
+
+        <div class="bg-white border border-line rounded-2xl overflow-hidden shadow-sm">
+          <div class="overflow-x-auto">
+            <table class="w-full min-w-[640px] border-collapse text-center">
+              <thead>
+                <tr class="border-b border-line bg-paper/70 text-xs sm:text-sm font-semibold text-ink">
+                  <th class="py-3.5 px-4 text-left w-36 sm:w-44">시간대</th>
+                  <th class="py-3.5 px-2">월</th>
+                  <th class="py-3.5 px-2">화</th>
+                  <th class="py-3.5 px-2">수</th>
+                  <th class="py-3.5 px-2">목</th>
+                  <th class="py-3.5 px-2">금</th>
+                  <th class="py-3.5 px-2 text-forest">토</th>
+                  <th class="py-3.5 px-2 text-forest">일</th>
+                </tr>
+              </thead>
+              <tbody id="availabilityBody" class="divide-y divide-line text-xs sm:text-sm">
+                <!-- JavaScript(AVAILABILITY_SCHEDULE)에서 자동 생성됩니다 -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p class="mt-3 text-xs text-muted">
+          * 표에 마감으로 표시된 시간대도 시험 기간·방학 특강 등 상황에 따라 별도 조율이 가능할 수 있습니다.
+        </p>
+      </div>
+    </section>
+
+    <!-- 6. 상담 신청 폼 -->
     <section id="consult" class="py-16 sm:py-24 px-5 sm:px-8 max-w-3xl mx-auto">
       <div class="mb-10">
         <p class="font-serif italic text-forest text-sm mb-1.5">05. Consultation Request</p>
-        <h2 class="text-2xl sm:text-3xl font-bold text-ink tracking-tight">사전 상담 신청</h2>
+        <h2 class="text-2xl sm:text-3xl font-bold text-ink tracking-tight">상담 신청</h2>
         <p class="text-muted text-sm sm:text-base mt-2 leading-relaxed">
           학생의 현재 상황과 목표를 간단히 남겨주시면, 확인 후 맞춤형 학습 계획과 함께 빠르게 회신드리겠습니다.
         </p>
@@ -516,7 +568,7 @@
         <!-- 제출 버튼 -->
         <button type="submit" id="submitBtn"
           class="w-full py-3.5 rounded-full bg-forest hover:bg-forest-light text-paper font-medium text-sm sm:text-base transition-colors disabled:opacity-60 disabled:cursor-not-allowed">
-          사전 상담 신청서 제출하기
+          상담 신청서 제출하기
         </button>
 
         <p class="text-center text-xs text-muted">
@@ -538,7 +590,7 @@
       <div class="flex items-start justify-between gap-4 mb-5">
         <div>
           <p class="font-serif italic text-forest text-sm mb-1">Submitted</p>
-          <h3 class="text-xl font-bold text-ink">사전 상담 신청이 접수되었습니다.</h3>
+          <h3 class="text-xl font-bold text-ink">상담 신청이 접수되었습니다.</h3>
           <p class="text-sm text-muted mt-1">입력하신 내용이 정상적으로 이메일로 전송되었습니다.</p>
         </div>
         <button id="closeModalBtn" type="button" class="p-1.5 text-muted hover:text-ink transition-colors" aria-label="닫기">
@@ -565,6 +617,88 @@
 
   <!-- 인터랙션 스크립트 -->
   <script>
+    // =========================================================================
+    // [수업 가능 시간 스케줄 설정 - 여기만 수정하면 표가 자동 업데이트됩니다]
+    // 'open' = 가능, 'limited' = 조율, 'closed' = 마감
+    // =========================================================================
+    const AVAILABILITY_DAYS = ['월', '화', '수', '목', '금', '토', '일'];
+    const AVAILABILITY_SLOTS = [
+      { id: 'morning',    label: '오전',   time: '09:00 – 13:00' },
+      { id: 'afternoon1', label: '오후 1', time: '13:00 – 15:00' },
+      { id: 'afternoon2', label: '오후 2', time: '15:00 – 18:00' },
+      { id: 'evening1',   label: '저녁 1', time: '18:00 – 20:00' },
+      { id: 'evening2',   label: '저녁 2', time: '20:00 – 23:00' },
+    ];
+
+    const AVAILABILITY_SCHEDULE = {
+      // 요일별 순서: [오전, 오후1, 오후2, 저녁1, 저녁2]
+      '월': ['closed', 'open', 'limited', 'open',    'open'],
+      '화': ['closed', 'open', 'open', 'open', 'open'],
+      '수': ['closed', 'open', 'limited', 'limited',    'open'],
+      '목': ['closed', 'open', 'limited', 'limited',  'open'],
+      '금': ['limited', 'open', 'open','open',    'open'],
+      '토': ['open',   'open',   'open',   'open', 'open'],
+      '일': ['closed',   'closed',   'closed','closed',  'closed'],
+    };
+
+    const STATUS_META = {
+      open:    { text: '가능', cls: 'bg-forest-tint text-forest border border-forest/20 hover:bg-forest hover:text-paper cursor-pointer' },
+      limited: { text: '조율', cls: 'bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-500 hover:text-white cursor-pointer' },
+      closed:  { text: '마감', cls: 'bg-paper text-muted/50 border border-line/60 cursor-default' },
+    };
+
+    (function renderAvailability() {
+      const tbody = document.getElementById('availabilityBody');
+      if (!tbody) return;
+
+      tbody.innerHTML = '';
+      AVAILABILITY_SLOTS.forEach((slot, slotIdx) => {
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-paper/40 transition-colors';
+
+        const th = document.createElement('th');
+        th.className = 'py-3.5 px-4 text-left font-medium text-ink whitespace-nowrap';
+        th.innerHTML = `<div class="font-semibold">${slot.label}</div><div class="text-[11px] text-muted font-normal mt-0.5">${slot.time}</div>`;
+        tr.appendChild(th);
+
+        AVAILABILITY_DAYS.forEach((day) => {
+          const td = document.createElement('td');
+          td.className = 'py-2.5 px-1.5 sm:px-2';
+
+          const statusKey = (AVAILABILITY_SCHEDULE[day] && AVAILABILITY_SCHEDULE[day][slotIdx]) || 'closed';
+          const meta = STATUS_META[statusKey] || STATUS_META.closed;
+
+          if (statusKey === 'closed') {
+            td.innerHTML = `<span class="inline-flex items-center justify-center w-full py-2 rounded-lg text-xs font-medium ${meta.cls}">${meta.text}</span>`;
+          } else {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = `inline-flex items-center justify-center w-full py-2 rounded-lg text-xs font-semibold transition-colors ${meta.cls}`;
+            btn.textContent = meta.text;
+            btn.title = `${day}요일 ${slot.label}(${slot.time}) 희망 시간으로 선택`;
+            btn.addEventListener('click', () => {
+              const concernsEl = document.getElementById('concerns');
+              const pickText = `[희망 시간] ${day}요일 ${slot.label} (${slot.time})`;
+              if (concernsEl) {
+                if (!concernsEl.value.includes(pickText)) {
+                  concernsEl.value = concernsEl.value
+                    ? `${pickText}\n${concernsEl.value}`
+                    : `${pickText}\n`;
+                }
+                concernsEl.focus();
+              }
+              document.getElementById('consult')?.scrollIntoView({ behavior: 'smooth' });
+            });
+            td.appendChild(btn);
+          }
+
+          tr.appendChild(td);
+        });
+
+        tbody.appendChild(tr);
+      });
+    })();
+
     // 1. 탭 전환 (전체 지도 가능 과목 / 주요 경력 타임라인)
     const tabBtns = document.querySelectorAll('.tab-btn');
     const tabPanels = document.querySelectorAll('.tab-panel');
@@ -596,7 +730,7 @@
       toggleAwardsIcon.style.transform = awardsExpanded ? 'rotate(180deg)' : 'rotate(0deg)';
     });
 
-    // 3. 사전 상담 신청 폼 제출 (Formspree 연동 완료)
+    // 3. 상담 신청 폼 제출 (Formspree 연동 완료)
     const form = document.getElementById('consultationForm');
     const submitBtn = document.getElementById('submitBtn');
     const formError = document.getElementById('formError');
@@ -694,7 +828,7 @@ ${concerns}
         return;
       } finally {
         submitBtn.disabled = false;
-        submitBtn.textContent = '사전 상담 신청서 제출하기';
+        submitBtn.textContent = '상담 신청서 제출하기';
       }
 
       emailPreview.textContent = emailBody;
