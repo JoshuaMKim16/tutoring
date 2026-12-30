@@ -10,14 +10,14 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #FAF9F6;
+      --bg: #F8F9FA;
       --surface: #FFFFFF;
-      --ink: #1A1A1A;
-      --ink-muted: #5A5753;
-      --accent: #1E3A34;
-      --accent-soft: #E9F0EE;
-      --accent-hover: #142824;
-      --border: #E5E2DC;
+      --ink: #111827;
+      --ink-muted: #4B5563;
+      --accent: #0F3D34;
+      --accent-light: #EBF4F1;
+      --accent-hover: #092621;
+      --border: #E5E7EB;
       --serif: 'Noto Serif KR', serif;
       --sans: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
     }
@@ -28,35 +28,36 @@
       font-family: var(--sans);
       background-color: var(--bg);
       color: var(--ink);
-      line-height: 1.7;
+      line-height: 1.65;
       -webkit-font-smoothing: antialiased;
     }
 
     .container {
-      max-width: 840px;
+      max-width: 880px;
       margin: 0 auto;
       padding: 0 24px;
     }
 
-    /* Navigation */
+    /* Header Nav */
     header {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(250, 249, 246, 0.92);
+      background: rgba(255, 255, 255, 0.95);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.03);
     }
     .nav {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      height: 64px;
+      height: 68px;
     }
     .brand {
       font-family: var(--serif);
       font-weight: 700;
-      font-size: 1.05rem;
+      font-size: 1.15rem;
       color: var(--ink);
       text-decoration: none;
       letter-spacing: -0.02em;
@@ -67,7 +68,8 @@
       align-items: center;
     }
     .nav-links a {
-      font-size: 0.88rem;
+      font-size: 0.9rem;
+      font-weight: 500;
       color: var(--ink-muted);
       text-decoration: none;
       transition: color 0.2s;
@@ -76,56 +78,76 @@
     .nav-cta {
       background: var(--accent);
       color: #fff !important;
-      padding: 8px 14px;
+      padding: 8px 16px;
       border-radius: 6px;
-      font-weight: 500;
+      font-weight: 600;
+      transition: background 0.2s;
     }
     .nav-cta:hover { background: var(--accent-hover); }
 
-    /* Hero */
+    /* Hero Section with Photo */
     .hero {
-      padding: 72px 0 56px;
+      padding: 52px 0 44px;
       border-bottom: 1px solid var(--border);
+    }
+    .hero-layout {
+      display: flex;
+      gap: 28px;
+      align-items: center;
+    }
+    .hero-photo-wrapper {
+      flex-shrink: 0;
+    }
+    .hero-photo {
+      width: 135px;
+      height: 170px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+    .hero-content {
+      flex-grow: 1;
     }
     .eyebrow {
       display: inline-block;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 600;
       color: var(--accent);
-      background: var(--accent-soft);
-      padding: 5px 12px;
+      background: var(--accent-light);
+      padding: 4px 10px;
       border-radius: 99px;
-      margin-bottom: 20px;
-      letter-spacing: 0.01em;
+      margin-bottom: 12px;
+      letter-spacing: 0.02em;
     }
     .hero h1 {
       font-family: var(--serif);
-      font-size: clamp(1.85rem, 4.2vw, 2.6rem);
+      font-size: clamp(1.6rem, 3.5vw, 2.15rem);
       font-weight: 700;
-      line-height: 1.32;
+      line-height: 1.35;
       letter-spacing: -0.02em;
-      margin-bottom: 20px;
+      margin-bottom: 12px;
+    }
+    .badge-highlight {
+      display: inline-block;
+      background: #D97706;
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+      vertical-align: middle;
+      margin-left: 6px;
     }
     .hero-sub {
-      font-size: 1.05rem;
+      font-size: 0.98rem;
       color: var(--ink-muted);
-      max-width: 680px;
-      margin-bottom: 32px;
+      margin-bottom: 24px;
+      line-height: 1.6;
     }
     .hero-sub strong {
       color: var(--ink);
       font-weight: 700;
-    }
-    .highlight-badge {
-      display: inline-block;
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: #fff;
-      background: var(--accent);
-      padding: 2px 9px;
-      border-radius: 4px;
-      margin-left: 6px;
-      vertical-align: middle;
     }
     .hero-actions {
       display: flex;
@@ -136,9 +158,9 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 13px 22px;
+      padding: 12px 20px;
       border-radius: 8px;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 600;
       text-decoration: none;
       cursor: pointer;
@@ -151,125 +173,65 @@
     }
     .btn-primary:hover { background: var(--accent-hover); }
     .btn-secondary {
-      background: transparent;
+      background: #fff;
       border-color: var(--border);
-      color: var(--ink);
+      color: var(--ink-muted);
     }
-    .btn-secondary:hover { border-color: var(--ink); }
+    .btn-secondary:hover { border-color: var(--ink); color: var(--ink); }
 
-    /* Key Stats */
+    /* Key Stats Banner */
     .stats {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
-      padding: 36px 0;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      padding: 28px 0;
       border-bottom: 1px solid var(--border);
     }
     .stat-item {
-      padding: 4px 0;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      text-align: center;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.02);
     }
     .stat-num {
       font-family: var(--serif);
-      font-size: 1.55rem;
+      font-size: 1.25rem;
       font-weight: 700;
       color: var(--accent);
       line-height: 1.2;
       margin-bottom: 4px;
     }
     .stat-label {
-      font-size: 0.84rem;
+      font-size: 0.78rem;
+      font-weight: 500;
       color: var(--ink-muted);
     }
 
     /* Sections */
     section {
-      padding: 60px 0;
+      padding: 48px 0;
       border-bottom: 1px solid var(--border);
     }
     section:last-of-type { border-bottom: none; }
+    .section-header {
+      margin-bottom: 24px;
+    }
     .section-title {
       font-family: var(--serif);
-      font-size: 1.5rem;
+      font-size: 1.45rem;
       font-weight: 700;
       letter-spacing: -0.02em;
-      margin-bottom: 8px;
-    }
-    .section-desc {
-      font-size: 0.95rem;
-      color: var(--ink-muted);
-      margin-bottom: 32px;
-    }
-
-    /* Profile Grid */
-    .edu-list {
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
-    .edu-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 22px 24px;
-    }
-    .edu-card.featured {
-      border-color: var(--accent);
-      border-width: 1.5px;
-      background: #FFFFFF;
-    }
-    .edu-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 6px;
-    }
-    .edu-school {
-      font-size: 1.08rem;
-      font-weight: 700;
       color: var(--ink);
     }
-    .edu-period {
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--accent);
-    }
-    .edu-detail {
-      font-size: 0.94rem;
+    .section-desc {
+      font-size: 0.9rem;
       color: var(--ink-muted);
-    }
-    .edu-detail strong {
-      color: var(--accent);
-      font-weight: 700;
+      margin-top: 4px;
     }
 
-    /* Tabs */
-    .tabs {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 20px;
-      flex-wrap: wrap;
-    }
-    .tab-btn {
-      background: transparent;
-      border: 1px solid var(--border);
-      padding: 8px 16px;
-      border-radius: 99px;
-      font-size: 0.88rem;
-      font-weight: 500;
-      color: var(--ink-muted);
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-    .tab-btn.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-    }
-    .tab-panel { display: none; }
-    .tab-panel.active { display: block; }
-
+    /* Profile Cards */
     .grid-2 {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -279,78 +241,153 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 20px 22px;
+      padding: 20px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.02);
     }
-    .card h3 {
-      font-size: 1rem;
+    .card-featured {
+      border-color: var(--accent);
+      background: #F4F8F6;
+    }
+    .card-title {
+      font-size: 0.98rem;
       font-weight: 700;
-      margin-bottom: 8px;
       color: var(--ink);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
-    .card p, .card li {
-      font-size: 0.92rem;
+    .card-meta {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-light);
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-left: auto;
+    }
+    .card-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.88rem;
       color: var(--ink-muted);
     }
-    .card ul {
-      padding-left: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
+    .card-list li {
+      position: relative;
+      padding-left: 14px;
+    }
+    .card-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: bold;
     }
 
-    /* Philosophy */
-    .prose {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 26px 28px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      font-size: 0.96rem;
-      color: var(--ink);
-    }
-
-    /* Accordion for Awards */
+    /* Accordion */
     .toggle-btn {
-      background: var(--surface);
+      background: #FFFFFF;
       border: 1px solid var(--border);
       width: 100%;
-      padding: 14px 20px;
+      padding: 12px 18px;
       border-radius: 8px;
-      font-size: 0.94rem;
+      font-size: 0.9rem;
       font-weight: 600;
       color: var(--ink);
       display: flex;
       justify-content: space-between;
       align-items: center;
       cursor: pointer;
-      margin-top: 16px;
+      margin-top: 14px;
+      transition: all 0.2s;
     }
-    .toggle-btn:hover { border-color: var(--accent); }
+    .toggle-btn:hover { border-color: var(--accent); background: #FAFBFB; }
     .awards-list {
-      display: none;
-      margin-top: 12px;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease-out, margin-top 0.3s ease-out;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 18px 24px;
+      border-top: none;
+      border-radius: 0 0 8px 8px;
+      margin-top: -8px;
     }
-    .awards-list.open { display: block; }
+    .awards-list.open {
+      max-height: 500px;
+      margin-top: 4px;
+      padding: 16px 20px;
+      overflow-y: auto;
+    }
     .awards-list ul {
-      padding-left: 18px;
+      list-style: none;
+      padding-left: 0;
       display: flex;
       flex-direction: column;
       gap: 6px;
-      font-size: 0.9rem;
+      font-size: 0.86rem;
       color: var(--ink-muted);
     }
-
-    .paper-link {
+    .awards-list li {
+      position: relative;
+      padding-left: 14px;
+    }
+    .awards-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
       color: var(--accent);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-      word-break: break-all;
+      font-weight: bold;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+    .tab-btn {
+      background: transparent;
+      border: none;
+      padding: 8px 16px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      cursor: pointer;
+      border-radius: 6px;
+      transition: all 0.2s;
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Philosophy Card */
+    .philosophy-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 24px;
+    }
+    .philosophy-item {
+      margin-bottom: 16px;
+    }
+    .philosophy-item:last-child { margin-bottom: 0; }
+    .phil-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .phil-text {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      line-height: 1.6;
     }
 
     /* Consultation Form */
@@ -358,12 +395,13 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 32px;
+      padding: 28px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.02);
     }
     .form-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 18px;
+      gap: 16px;
     }
     .form-group {
       display: flex;
@@ -372,42 +410,42 @@
     }
     .form-group.full { grid-column: 1 / -1; }
     label {
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       font-weight: 600;
       color: var(--ink);
     }
-    label span.req { color: #B42318; margin-left: 2px; }
+    label span.req { color: #DC2626; margin-left: 2px; }
     input, select, textarea {
       font-family: var(--sans);
-      font-size: 0.94rem;
-      padding: 11px 14px;
+      font-size: 0.9rem;
+      padding: 10px 12px;
       border: 1px solid var(--border);
-      border-radius: 8px;
-      background: #FCFBF9;
+      border-radius: 6px;
+      background: #FAFAFA;
       color: var(--ink);
-      transition: border-color 0.2s, box-shadow 0.2s;
+      transition: all 0.2s;
     }
     input:focus, select:focus, textarea:focus {
       outline: none;
       border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(30, 58, 52, 0.12);
+      box-shadow: 0 0 0 3px rgba(15, 61, 52, 0.12);
       background: #fff;
     }
-    textarea { min-height: 120px; resize: vertical; }
+    textarea { min-height: 110px; resize: vertical; }
 
     .form-status {
       display: none;
-      padding: 14px 18px;
-      border-radius: 8px;
-      font-size: 0.94rem;
-      margin-bottom: 18px;
+      padding: 12px 16px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      margin-bottom: 16px;
       font-weight: 500;
     }
     .form-status.success {
       display: block;
-      background: #E9F5EE;
-      color: #14532D;
-      border: 1px solid #BBF7D0;
+      background: #ECFDF5;
+      color: #065F46;
+      border: 1px solid #A7F3D0;
     }
     .form-status.error {
       display: block;
@@ -417,19 +455,21 @@
     }
 
     footer {
-      padding: 36px 0 48px;
+      padding: 32px 0 40px;
       text-align: center;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       color: var(--ink-muted);
       border-top: 1px solid var(--border);
+      background: #FFFFFF;
     }
 
     @media (max-width: 680px) {
+      .hero-layout { flex-direction: column; text-align: center; gap: 16px; }
+      .hero-actions { justify-content: center; }
       .stats { grid-template-columns: repeat(2, 1fr); }
+      .stats .stat-item:last-child { grid-column: span 2; }
       .grid-2, .form-grid { grid-template-columns: 1fr; }
       .nav-links a:not(.nav-cta) { display: none; }
-      .hero { padding: 48px 0 40px; }
-      .form-card { padding: 22px; }
     }
   </style>
 </head>
@@ -439,9 +479,9 @@
     <div class="container nav">
       <a href="#" class="brand">김민철 선생님</a>
       <nav class="nav-links">
-        <a href="#profile">학력 및 이력</a>
-        <a href="#subjects">수업 과목</a>
-        <a href="#philosophy">수업 방식</a>
+        <a href="#profile">이력</a>
+        <a href="#subjects">과목</a>
+        <a href="#philosophy">수업방식</a>
         <a href="#consult" class="nav-cta">사전 상담 신청</a>
       </nav>
     </div>
@@ -449,80 +489,104 @@
 
   <main class="container">
     <!-- Hero Section -->
-    <section class="hero" style="border-bottom: 1px solid var(--border);">
-      <span class="eyebrow">AP · 국제학교 수학 · 과학 · Bilingual (EN/KR)</span>
-      <h1>개념의 원리부터 시험 전략까지,<br />스스로 해내는 힘을 기릅니다.</h1>
-      <p class="hero-sub">
-        <strong>현 경희대학교 치과대학 치의학과 본과 2학년 재학 중인 김민철</strong>입니다.<br />
-        홍콩중문대학교(CUHK) Biomedical Sciences (Computer Science 부전공) First Class Honours 졸업.<br />
-        미국 3년 · 홍콩 4년 유학 경험을 바탕으로 서울(동대문구 기준) 대면 및 온라인 수업을 진행합니다.
-      </p>
-      <div class="hero-actions">
-        <a href="#consult" class="btn btn-primary">사전 상담 신청하기</a>
-        <a href="#profile" class="btn btn-secondary">학력 및 경력 확인</a>
+    <section class="hero">
+      <div class="hero-layout">
+        <div class="hero-photo-wrapper">
+          <!-- 업로드하신 김민철 선생님의 사진 -->
+          <img src="1xjpgx4ce00a.jpg" alt="김민철 선생님 프로필 사진" class="hero-photo" onerror="this.src='profile.jpg'" />
+        </div>
+        <div class="hero-content">
+          <span class="eyebrow">AP · 국제학교 수학/과학 전문 · Bilingual (EN/KR)</span>
+          <h1>현) 경희대학교 치과대학 치의학과<br />본과 2학년 김민철 <span class="badge-highlight">본과 2학년 재학중</span></h1>
+          <p class="hero-sub">
+            홍콩중문대학교 (CUHK) Biomedical Sciences (CS 부전공) <strong>First Class Honours 졸업</strong>.<br />
+            미국 3년 · 홍콩 4년 유학 경험을 바탕으로, <strong>8년 이상</strong> 국제학교 및 AP 수학·과학 과외를 지도하고 있습니다.
+          </p>
+          <div class="hero-actions">
+            <a href="#consult" class="btn btn-primary">사전 상담 신청하기</a>
+            <a href="#profile" class="btn btn-secondary">학력 및 이력 확인</a>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- Key Stats -->
+    <!-- Key Stats Banner -->
     <div class="stats">
       <div class="stat-item">
-        <div class="stat-num">8+ 년</div>
-        <div class="stat-label">과외 경력 (2019.01~)</div>
+        <div class="stat-num">8년+</div>
+        <div class="stat-label">과외 경력 (2019~)</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">치의학과</div>
+        <div class="stat-label">경희대 치대 본과2</div>
       </div>
       <div class="stat-item">
         <div class="stat-num">AP 5점</div>
-        <div class="stat-label">Calc AB/BC · Bio · Micro</div>
+        <div class="stat-label">Calc AB/BC · Bio</div>
       </div>
       <div class="stat-item">
-        <div class="stat-num">TOEIC 990</div>
-        <div class="stat-label">TOEFL 110 · Bilingual</div>
+        <div class="stat-num">990 / 110</div>
+        <div class="stat-label">TOEIC · TOEFL 영어수업</div>
       </div>
       <div class="stat-item">
-        <div class="stat-num">2편 게재</div>
+        <div class="stat-num">2편</div>
         <div class="stat-label">2026 학술 연구 논문</div>
       </div>
     </div>
 
-    <!-- Education & Research -->
+    <!-- Education & Career Section -->
     <section id="profile">
-      <h2 class="section-title">학력 및 주요 이력</h2>
-      <p class="section-desc">미국 3년 · 홍콩 4년 유학 및 국제학교 전담 강사·연구 경험을 갖추고 있습니다.</p>
+      <div class="section-header">
+        <h2 class="section-title">학력 및 주요 이력</h2>
+        <p class="section-desc">학부모님께 검증된 신뢰할 수 있는 학력과 실전 경력입니다.</p>
+      </div>
 
-      <div class="edu-list">
-        <div class="edu-card featured">
-          <div class="edu-header">
-            <span class="edu-school">現) 경희대학교 치과대학 치의학과</span>
-            <span class="edu-period">본과 2학년 재학중</span>
+      <div class="grid-2">
+        <div class="card card-featured">
+          <div class="card-title">
+            <span>現) 경희대학교 치과대학 치의학과</span>
+            <span class="card-meta">본과 2학년</span>
           </div>
-          <p class="edu-detail">
-            <strong>본과 2학년 재학중</strong> · 서울 거주 (동대문구 기준 오프라인 / 전 지역 온라인 수업 가능)
-          </p>
+          <ul class="card-list">
+            <li>치의학과 본과 2학년 재학 중</li>
+            <li>서울 동대문구 거주 (오프라인 대면 / 전 지역 온라인 가능)</li>
+          </ul>
         </div>
 
-        <div class="edu-card">
-          <div class="edu-header">
-            <span class="edu-school">前) The Chinese University of Hong Kong (졸업)</span>
-            <span class="edu-period">First Class Honours</span>
+        <div class="card">
+          <div class="card-title">
+            <span>前) The Chinese University of Hong Kong</span>
+            <span class="card-meta">First Class 졸업</span>
           </div>
-          <p class="edu-detail">Major: Biomedical Sciences · Minor: Computer Science</p>
+          <ul class="card-list">
+            <li>Biomedical Sciences 전공 / Computer Science 부전공</li>
+            <li>미국 3년 · 홍콩 4년 해외 유학</li>
+          </ul>
         </div>
 
-        <div class="edu-card">
-          <div class="edu-header">
-            <span class="edu-school">주요 경력 및 연구 활동</span>
-            <span class="edu-period">2019.01 ~ 현재</span>
-          </div>
-          <ul style="padding-left: 18px; margin-top: 6px; font-size: 0.92rem; color: var(--ink-muted); display: flex; flex-direction: column; gap: 4px;">
-            <li><strong>2022.05 – 2023.08:</strong> Rapany Education 국제학교 학생 담당 강사</li>
-            <li><strong>2022.09 – 2026.02:</strong> Bioinformatics Research Team 학생 연구원 (<a class="paper-link" href="https://doi.org/10.3390/informatics13010013" target="_blank" rel="noopener">논문 1: Kim JM et al., 2026</a>)</li>
-            <li><strong>2024.01 – 2026.01:</strong> AI and metaverse learning research team 학생 연구원 (<a class="paper-link" href="https://arxiv.org/abs/2508.10541" target="_blank" rel="noopener">논문 2: Wong BSH, Kim JM, et al., 2026</a>)</li>
+        <div class="card">
+          <div class="card-title">주요 강사 및 연구 경력</div>
+          <ul class="card-list">
+            <li>2022.05-2023.08: Rapany Education 국제학교 전담 강사</li>
+            <li>2022.09-2026.02: Bioinformatics Research Team 학생 연구원</li>
+            <li>2024.01-2026.01: AI and metaverse learning research team 학생 연구원</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-title">공인 성적 및 자격</div>
+          <ul class="card-list">
+            <li>AP Calculus AB 5점 / BC 5점 / AP Biology 5점</li>
+            <li>AP Microeconomics 5점 / TOEFL 110점 / TOEIC 990점</li>
+            <li>전 과목 영어 수업 가능 (Bilingual, 요청 시 한국어 병행)</li>
           </ul>
         </div>
       </div>
 
+      <!-- 수상 및 장학 내역 아코디언 -->
       <button type="button" class="toggle-btn" id="awardsToggle" aria-expanded="false">
         <span>수상 및 장학 내역 보기 (총 11건)</span>
-        <span id="awardsIcon">+</span>
+        <span id="awardsIcon">▼</span>
       </button>
       <div class="awards-list" id="awardsPanel">
         <ul>
@@ -532,19 +596,21 @@
           <li>Kong E Suen Memorial Scholarship 2024/25, Chinese University of Hong Kong</li>
           <li>College Certificate of Academic Merit 2024/25, Chinese University of Hong Kong</li>
           <li>Overseas Student Scholarship, South Korea Hwaseong Scholarship Committee</li>
-          <li>Academic Excellence Scholarship for Non-local Fee-paying Students, Chinese University of Hong Kong</li>
+          <li>Academic Excellence Scholarship for Non-local Fee-paying Students, CUHK</li>
           <li>College Head’s List 2023/24, Chinese University of Hong Kong</li>
           <li>Department/Programme Scholarships 2023/24, Chinese University of Hong Kong</li>
-          <li>Lo Kwee-Seong Biomedical Research Fund Academic Prize, Chinese University of Hong Kong</li>
+          <li>Lo Kwee-Seong Biomedical Research Fund Academic Prize, CUHK</li>
           <li>Dean’s List 2022-23, Chinese University of Hong Kong</li>
         </ul>
       </div>
     </section>
 
-    <!-- Subjects Tabs -->
+    <!-- Subjects Section -->
     <section id="subjects">
-      <h2 class="section-title">희망 교습 과목</h2>
-      <p class="section-desc">전 과목 영어로 수업하며(Bilingual), 학생의 이해도에 따라 요청 시 한국어 설명을 병행합니다.</p>
+      <div class="section-header">
+        <h2 class="section-title">지도 가능 과목</h2>
+        <p class="section-desc">국제학교 내신 관리부터 AP 고득점, SAT 대비까지 체계적으로 지도합니다.</p>
+      </div>
 
       <div class="tabs" role="tablist">
         <button class="tab-btn active" data-tab="ap">AP / 고등 핵심</button>
@@ -555,20 +621,18 @@
       <div class="tab-panel active" id="tab-ap">
         <div class="grid-2">
           <div class="card">
-            <h3>수학 (Mathematics)</h3>
-            <ul>
-              <li>Algebra / Algebra 2</li>
-              <li>AP Precalculus</li>
-              <li>AP Calculus AB</li>
-              <li>AP Calculus BC</li>
+            <div class="card-title">수학 (Mathematics)</div>
+            <ul class="card-list">
+              <li>AP Calculus AB / AP Calculus BC</li>
+              <li>AP Precalculus / Precalculus</li>
+              <li>Algebra 1 / Algebra 2</li>
             </ul>
           </div>
           <div class="card">
-            <h3>과학 (Science)</h3>
-            <ul>
-              <li>AP Biology</li>
-              <li>국제학교 내신 Physics / Chemistry 지도 경험 보유</li>
-              <li>Bioinformatics·의생명 전공 기반 심화 개념 연결</li>
+            <div class="card-title">과학 (Science)</div>
+            <ul class="card-list">
+              <li>AP Biology (의생명 전공 기반 심화)</li>
+              <li>Physics / Chemistry 내신 개념 정리</li>
             </ul>
           </div>
         </div>
@@ -577,17 +641,17 @@
       <div class="tab-panel" id="tab-intl">
         <div class="grid-2">
           <div class="card">
-            <h3>표준화 시험 대비</h3>
-            <ul>
+            <div class="card-title">표준화 시험 대비</div>
+            <ul class="card-list">
               <li>SAT Math / SSAT Math</li>
-              <li>AP 시험 단기 고득점 전략 대비</li>
+              <li>AP 시험 단기 집중 총정리</li>
             </ul>
           </div>
           <div class="card">
-            <h3>중등 · 영국 커리큘럼</h3>
-            <ul>
+            <div class="card-title">중등 / 영국 커리큘럼</div>
+            <ul class="card-list">
               <li>British Curriculum Year 5, 6 Mathematics</li>
-              <li>Junior boarding school 준비 초등 수학</li>
+              <li>Junior Boarding School 대비 수학</li>
             </ul>
           </div>
         </div>
@@ -596,42 +660,58 @@
       <div class="tab-panel" id="tab-english">
         <div class="grid-2">
           <div class="card">
-            <h3>영어 내신 및 공인시험</h3>
-            <ul>
+            <div class="card-title">영어 및 수업 언어</div>
+            <ul class="card-list">
               <li>Middle School English / English 9, 10</li>
-              <li>TOEIC / 영어회화</li>
+              <li>TOEIC, 영어회화</li>
+              <li>전 과목 100% 영어 수업 또는 한국어 병행 가능</li>
             </ul>
           </div>
           <div class="card">
-            <h3>수업 언어 안내</h3>
-            <p>기본 영어 진행(Bilingual), 요청 시 한국어 병행 가능. 본인의 TOEFL 110점, TOEIC 990점 성적 및 7년 해외 유학 경험을 바탕으로 정확한 원서 개념을 전달합니다.</p>
+            <div class="card-title">논문 연구 실적</div>
+            <ul class="card-list">
+              <li>논문 1: Kim JM et al., (2026) Informatics</li>
+              <li>논문 2: Wong BSH, Kim JM, et al., (2026) arXiv</li>
+            </ul>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Teaching Philosophy -->
+    <!-- Teaching Philosophy Section -->
     <section id="philosophy">
-      <h2 class="section-title">수업 방식 및 철학</h2>
-      <p class="section-desc">단순 공식 암기가 아닌, 스스로 변형 문제를 해결하는 능력을 기릅니다.</p>
+      <div class="section-header">
+        <h2 class="section-title">수업 방식 및 철학</h2>
+        <p class="section-desc">단순 암기가 아닌, 스스로 문제를 해결하는 힘을 기릅니다.</p>
+      </div>
 
-      <div class="prose">
-        <p>제가 학생에게 바라는 가장 중요한 한 가지는 <strong>스스로 배우고자 하는 의지</strong>입니다. 학생의 현재 학업 수준과 목표를 정확히 파악한 뒤, 단순히 정답을 알려주거나 공식을 암기시키는 수업이 아닌 개념을 정확하게 이해하고 스스로 변형 문제까지 해결할 수 있는 능력을 기르는 수업을 지향합니다.</p>
-        <p>수학 및 AP 과목의 특성에 맞춰 핵심 개념을 충분히 이해한 후, 시험에 자주 출제되는 필수 암기 사항과 주요 개념을 체계적으로 정리합니다. 이후 다양한 유형의 문제를 반복적으로 풀어보며 문제에 접근하는 방법과 응용력을 기를 수 있도록 지도합니다. 또한 주기적인 Quiz를 통해 성취도를 객관적으로 점검하고, Deadline까지 목표 점수에 도달하도록 관리합니다.</p>
-        <p>과목과 시험의 특성에 따라 학습 전략도 달리합니다. SAT는 장기적인 계획 아래 꾸준히 실력을 쌓는 것이 중요한 반면, AP 및 학교 내신은 제한된 시간 안에 방대한 내용을 효율적으로 정리하는 능력이 중요합니다. 반드시 암기해야 하는 내용과 문제 풀이를 통해 원리를 이해해야 하는 부분을 구분하여, 주어진 시간 내에 최대한 높은 성취도를 달성할 수 있도록 지도합니다.</p>
+      <div class="philosophy-box">
+        <div class="philosophy-item">
+          <div class="phil-title">1. 스스로 배우고자 하는 의지와 원리 이해</div>
+          <div class="phil-text">단순히 정답을 알려주거나 공식을 암기시키는 수업이 아닌, 개념을 정확히 이해하고 변형 문제까지 스스로 해결할 수 있는 힘을 기릅니다.</div>
+        </div>
+        <div class="philosophy-item">
+          <div class="phil-title">2. 개념 정립과 응용력 훈련</div>
+          <div class="phil-text">핵심 개념을 충분히 이해한 후, 빈출 유형 문제를 반복 풀이하며 문제 해결 접근법을 익힙니다. 주기적인 퀴즈로 성취도를 확인합니다.</div>
+        </div>
+        <div class="philosophy-item">
+          <div class="phil-title">3. 시험 특성별 맞춤 전략</div>
+          <div class="phil-text">SAT는 장기적인 실력 배양, AP 및 학교 내신은 방대한 양을 효율적으로 정리하여 제한 시간 내 고득점을 달성하는 전략을 취합니다.</div>
+        </div>
       </div>
     </section>
 
-    <!-- Consultation Form (Formspree AJAX Integrated) -->
+    <!-- Consultation Form Section -->
     <section id="consult">
-      <h2 class="section-title">사전 상담 신청서</h2>
-      <p class="section-desc">아래 내용을 작성해 제출해 주시면 확인 후 기재하신 연락처로 빠르게 상담 일정을 안내드리겠습니다.</p>
+      <div class="section-header">
+        <h2 class="section-title">사전 상담 신청서</h2>
+        <p class="section-desc">상담 내용을 남겨주시면 확인 후 이메일과 노션 DB에 자동 기록되며, 연락처로 안내드리겠습니다.</p>
+      </div>
 
       <div class="form-card">
         <div id="form-status" class="form-status" role="alert"></div>
 
         <form id="consult-form" action="https://formspree.io/f/xjyrzbed" method="POST">
-          <!-- 이메일 자동화 필터링을 위한 숨김 제목 필드 -->
           <input type="hidden" name="_subject" value="[과외상담신청] 새로운 학부모 상담 요청이 도착했습니다" />
 
           <div class="form-grid">
@@ -641,31 +721,30 @@
             </div>
 
             <div class="form-group">
-              <label for="phone">연락처 (휴대폰/카톡 ID) <span class="req">*</span></label>
+              <label for="phone">연락처 (휴대폰 / 카카오톡) <span class="req">*</span></label>
               <input type="text" id="phone" name="연락처" placeholder="예: 010-1234-5678" required />
             </div>
 
             <div class="form-group">
-              <label for="studentInfo">학생 이름 / 학년 <span class="req">*</span></label>
+              <label for="studentInfo">학생 이름 및 학년 <span class="req">*</span></label>
               <input type="text" id="studentInfo" name="학생 이름 및 학년" placeholder="예: 이민준 / 국제학교 11학년" required />
             </div>
 
             <div class="form-group">
               <label for="subject">희망 과목 <span class="req">*</span></label>
               <select id="subject" name="희망 과목" required>
-                <option value="">과목을 선택해 주세요</option>
-                <option value="AP Calculus AB">AP Calculus AB</option>
-                <option value="AP Calculus BC">AP Calculus BC</option>
+                <option value="">과목 선택</option>
+                <option value="AP Calculus AB/BC">AP Calculus AB / BC</option>
                 <option value="AP Precalculus">AP Precalculus</option>
-                <option value="Algebra 1 / Algebra 2">Algebra 1 / Algebra 2</option>
+                <option value="Algebra 1 / Algebra 2">Algebra 1 / 2</option>
                 <option value="AP Biology">AP Biology</option>
                 <option value="SAT / SSAT Math">SAT / SSAT Math</option>
-                <option value="국제학교 내신 / 기타">국제학교 내신 / 기타</option>
+                <option value="국제학교 내신 및 기타">국제학교 내신 / 기타</option>
               </select>
             </div>
 
             <div class="form-group">
-              <label for="currentLevel">현재 성적 및 목표 점수</label>
+              <label for="currentLevel">현재 성적 및 목표</label>
               <input type="text" id="currentLevel" name="현재 성적 및 목표" placeholder="예: 현재 B+, 내년 AP 5점 목표" />
             </div>
 
@@ -676,11 +755,11 @@
 
             <div class="form-group full">
               <label for="message">학생 성향 및 상담 시 나누고 싶은 고민 <span class="req">*</span></label>
-              <textarea id="message" name="상담 내용 및 고민" placeholder="학생이 어려워하는 단원, 수업 언어 희망(영어/한국어 병행), 시험 일정 등을 자유롭게 남겨주세요." required></textarea>
+              <textarea id="message" name="상담 내용 및 고민" placeholder="어려워하는 부분, 희망 수업 언어, 시험 일정 등을 자유롭게 적어주세요." required></textarea>
             </div>
 
-            <div class="form-group full" style="margin-top: 6px;">
-              <button type="submit" id="submit-btn" class="btn btn-primary" style="width: 100%; padding: 15px;">사전 상담 신청서 제출하기</button>
+            <div class="form-group full" style="margin-top: 8px;">
+              <button type="submit" id="submit-btn" class="btn btn-primary" style="width: 100%; padding: 14px; font-size: 1rem;">사전 상담 신청서 제출하기</button>
             </div>
           </div>
         </form>
@@ -691,5 +770,84 @@
   <footer>
     <div class="container">
       <p>© 2026 김민철 선생님 과외 프로필. All rights reserved.</p>
-      <p style="margin-top: 4px;">수업 가능 지역: 서울 (동대문구 기준 대면) · 전 지역 온라인 수업</p>
+      <p style="margin-top: 4px; font-size: 0.78rem;">서울 (동대문구 기준 대면) · 전 지역 온라인 수업</p>
     </div>
+  </footer>
+
+  <script>
+    // 1. 과목 탭 전환 로직
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        tabBtns.forEach(b => b.classList.remove('active'));
+        tabPanels.forEach(p => p.classList.remove('active'));
+
+        btn.classList.add('active');
+        const targetId = 'tab-' + btn.getAttribute('data-tab');
+        const targetPanel = document.getElementById(targetId);
+        if (targetPanel) {
+          targetPanel.classList.add('active');
+        }
+      });
+    });
+
+    // 2. 수상 및 장학 내역 아코디언 로직
+    const awardsToggle = document.getElementById('awardsToggle');
+    const awardsPanel = document.getElementById('awardsPanel');
+    const awardsIcon = document.getElementById('awardsIcon');
+
+    awardsToggle.addEventListener('click', (e) => {
+      e.preventDefault();
+      const isOpen = awardsPanel.classList.toggle('open');
+      awardsToggle.setAttribute('aria-expanded', isOpen);
+      awardsIcon.textContent = isOpen ? '▲' : '▼';
+    });
+
+    // 3. Formspree AJAX 폼 제출 처리 로직
+    const form = document.getElementById('consult-form');
+    const statusBox = document.getElementById('form-status');
+    const submitBtn = document.getElementById('submit-btn');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      submitBtn.textContent = '전송 중...';
+      statusBox.className = 'form-status';
+      statusBox.style.display = 'none';
+
+      const formData = new FormData(form);
+
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          body: formData,
+          headers: { 'Accept': 'application/json' }
+        });
+
+        if (response.ok) {
+          statusBox.textContent = '사전 상담 신청서가 정상적으로 접수되었습니다. 확인 후 빠르게 연락드리겠습니다.';
+          statusBox.className = 'form-status success';
+          form.reset();
+        } else {
+          const result = await response.json();
+          if (result.errors) {
+            statusBox.textContent = result.errors.map(err => err.message).join(', ');
+          } else {
+            statusBox.textContent = '전송 중 오류가 발생했습니다. 다시 시도해 주세요.';
+          }
+          statusBox.className = 'form-status error';
+        }
+      } catch (error) {
+        statusBox.textContent = '네트워크 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.';
+        statusBox.className = 'form-status error';
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = '사전 상담 신청서 제출하기';
+      }
+    });
+  </script>
+</body>
+</html>
