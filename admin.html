@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>성적 관리 (Admin) | 김민철 과외</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root {
+      --bg: #FAF9F6;
+      --surface: #FFFFFF;
+      --text: #1A1A1A;
+      --text-muted: #5C5B57;
+      --accent: #1E3A34;
+      --accent-hover: #152B26;
+      --accent-soft: #EAF0EE;
+      --border: #E5E2DC;
+      --danger: #A63A32;
+      --danger-bg: #FCEEEB;
+      --ok: #1E6B4B;
+      --ok-bg: #EBF5F0;
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .hidden { display: none !important; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(250, 249, 246, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand { text-decoration: none; color: var(--text); font-weight: 700; font-size: 1.05rem; letter-spacing: -0.02em; }
+    .brand span { font-family: "Newsreader", Georgia, serif; font-weight: 400; font-style: italic; color: var(--text-muted); font-size: 0.92rem; margin-left: 6px; }
+    .header-actions { display: flex; align-items: center; gap: 10px; }
+
+    .btn-ghost {
+      padding: 7px 14px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.86rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+    main { max-width: 1120px; margin: 0 auto; padding: 40px 24px 72px; }
+
+    .login-wrap {
+      max-width: 440px;
+      margin: 64px auto 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+    }
+
+    .eyebrow { font-family: "Newsreader", Georgia, serif; font-style: italic; color: var(--accent); font-size: 0.92rem; margin-bottom: 6px; }
+    h1 { font-size: 1.55rem; font-weight: 700; letter-spacing: -0.03em; margin-bottom: 8px; }
+    .muted { color: var(--text-muted); font-size: 0.9rem; }
+    .form-group { margin-top: 16px; }
+    label { display: block; font-size: 0.84rem; font-weight: 600; margin-bottom: 6px; color: #2E2E2B; }
+
+    input[type="email"], input[type="password"], input[type="text"], input[type="date"], input[type="number"], textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.94rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input:focus, textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(30, 58, 52, 0.12); }
+    textarea { min-height: 88px; resize: vertical; }
+
+    .btn-primary {
+      padding: 12px 22px;
+      background: var(--accent);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 9px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-full { width: 100%; margin-top: 20px; }
+
+    .btn-secondary {
+      padding: 10px 14px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(30, 58, 52, 0.2);
+      border-radius: 9px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-danger {
+      padding: 6px 11px;
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid rgba(166, 58, 50, 0.2);
+      border-radius: 7px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-danger:hover { background: #F6DDD8; }
+
+    .status { margin-top: 14px; padding: 11px 14px; border-radius: 9px; font-size: 0.88rem; display: none; }
+    .status.ok { display: block; background: var(--ok-bg); color: var(--ok); border: 1px solid rgba(30, 107, 75, 0.25); }
+    .status.err { display: block; background: var(--danger-bg); color: var(--danger); border: 1px solid rgba(166, 58, 50, 0.25); }
+
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 26px; margin-bottom: 24px; }
+    .panel-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+    .panel-title { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.02em; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .code-row { display: flex; gap: 8px; align-items: center; }
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table { width: 100%; border-collapse: collapse; min-width: 820px; font-size: 0.89rem; }
+    th { text-align: left; padding: 11px 12px; font-size: 0.8rem; font-weight: 600; color: var(--text-muted); background: var(--bg); border-bottom: 1px solid var(--border); white-space: nowrap; }
+    td { padding: 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+    .code-pill { display: inline-block; padding: 2px 8px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.82rem; font-weight: 600; white-space: nowrap; }
+    .search-input { max-width: 260px; padding: 8px 12px !important; font-size: 0.86rem !important; }
+
+    @media (max-width: 760px) {
+      .grid-3 { grid-template-columns: 1fr; }
+      main { padding: 24px 16px 56px; }
+      .panel, .login-wrap { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a href="index.html" class="brand">김민철 <span>Admin Console</span></a>
+      <div class="header-actions">
+        <span id="admin-email-badge" class="muted hidden"></span>
+        <a href="index.html" class="btn-ghost">홈페이지</a>
+        <button type="button" id="logout-btn" class="btn-ghost hidden">로그아웃</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="login-section" class="login-wrap" aria-label="관리자 로그인">
+      <p class="eyebrow">Restricted Area</p>
+      <h1>관리자 로그인</h1>
+      <p class="muted">Supabase Auth로 인증된 선생님 계정만 성적을 조회·등록·삭제할 수 있습니다.</p>
+
+      <form id="login-form">
+        <div class="form-group">
+          <label for="login-email">관리자 이메일</label>
+          <input type="email" id="login-email" autocomplete="username" required />
+        </div>
+        <div class="form-group">
+          <label for="login-password">비밀번호</label>
+          <input type="password" id="login-password" autocomplete="current-password" required />
+        </div>
+        <button type="submit" id="login-btn" class="btn-primary btn-full">로그인</button>
+        <div id="login-status" class="status" role="alert"></div>
+      </form>
+    </section>
+
+    <div id="admin-section" class="hidden">
+      <section class="panel" aria-label="새 성적 등록">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">새 성적 입력</h2>
+            <p class="muted">학부모님께 공유할 학생 코드는 추측하기 어려운 난수 형태로 생성해 주세요.</p>
+          </div>
+        </div>
+
+        <form id="grade-form">
+          <div class="grid-3">
+            <div class="form-group">
+              <label for="student-code">학생 코드 *</label>
+              <div class="code-row">
+                <input type="text" id="student-code" placeholder="MK-7842-AB" minlength="6" maxlength="32" required style="text-transform:uppercase; font-family:monospace;" />
+                <button type="button" id="gen-code-btn" class="btn-secondary">자동 생성</button>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="student-name">학생 이름 *</label>
+              <input type="text" id="student-name" placeholder="예: 홍길동" maxlength="60" required />
+            </div>
+            <div class="form-group">
+              <label for="subject">과목 *</label>
+              <input type="text" id="subject" list="subject-list" placeholder="예: AP Calculus BC" maxlength="60" required />
+              <datalist id="subject-list">
+                <option value="AP Calculus BC"></option>
+                <option value="AP Calculus AB"></option>
+                <option value="AP Precalculus"></option>
+                <option value="AP Biology"></option>
+                <option value="Algebra 2"></option>
+                <option value="Algebra 1"></option>
+                <option value="SAT Math"></option>
+                <option value="SSAT Math"></option>
+              </datalist>
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <div class="form-group">
+              <label for="exam-date">시험 날짜 *</label>
+              <input type="date" id="exam-date" required />
+            </div>
+            <div class="form-group">
+              <label for="exam-type">시험 유형 *</label>
+              <input type="text" id="exam-type" list="exam-type-list" placeholder="예: Unit 2 Quiz" maxlength="60" required />
+              <datalist id="exam-type-list">
+                <option value="Unit Quiz"></option>
+                <option value="Unit Test"></option>
+                <option value="Midterm Exam"></option>
+                <option value="Final Exam"></option>
+                <option value="Mock Exam"></option>
+                <option value="FRQ Practice"></option>
+              </datalist>
+            </div>
+            <div class="form-group">
+              <label for="score">점수 / 만점 / 목표 *</label>
+              <div class="code-row">
+                <input type="number" id="score" step="0.1" min="0" max="1000" placeholder="점수" required />
+                <input type="number" id="max-score" step="0.1" min="1" max="1000" value="100" placeholder="만점" required />
+                <input type="number" id="target-score" step="0.1" min="0" max="1000" value="90" placeholder="목표" required />
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="feedback">선생님 피드백 (최대 1,000자)</label>
+            <textarea id="feedback" maxlength="1000" placeholder="강점, 보완 포인트, 다음 수업까지 과제 등 학부모님과 공유할 피드백을 입력하세요."></textarea>
+          </div>
+
+          <div style="margin-top:18px; display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+            <button type="submit" id="save-btn" class="btn-primary">성적 저장하기</button>
+            <span id="form-status" class="status" style="margin-top:0;"></span>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel" aria-label="등록된 성적 목록">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">전체 등록 성적 목록</h2>
+            <p class="muted" id="list-summary">최근 200건까지 표시됩니다.</p>
+          </div>
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <input type="text" id="filter-input" class="search-input" placeholder="이름·코드·과목 검색" />
+            <button type="button" id="refresh-btn" class="btn-secondary">새로고침</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>학생 코드</th>
+                <th>이름</th>
+                <th>과목</th>
+                <th>날짜</th>
+                <th>유형</th>
+                <th>점수 / 목표</th>
+                <th>피드백</th>
+                <th>관리</th>
+              </tr>
+            </thead>
+            <tbody id="admin-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const SUPABASE_URL = 'https://vofzhqcwvhfscjkrrvez.supabase.co';
+    const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_oSBMmSGjhRw9LSz9XFE2gw_HXZM63z2';
+    const ALLOWED_ADMIN_EMAIL = 'joshuamkim@link.cuhk.edu.hk';
+
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+    const loginSection = document.getElementById('login-section');
+    const adminSection = document.getElementById('admin-section');
+    const logoutBtn = document.getElementById('logout-btn');
+    const emailBadge = document.getElementById('admin-email-badge');
+
+    const loginForm = document.getElementById('login-form');
+    const loginStatus = document.getElementById('login-status');
+    const loginBtn = document.getElementById('login-btn');
+
+    const gradeForm = document.getElementById('grade-form');
+    const saveBtn = document.getElementById('save-btn');
+    const formStatus = document.getElementById('form-status');
+    const genCodeBtn = document.getElementById('gen-code-btn');
+    const refreshBtn = document.getElementById('refresh-btn');
+    const filterInput = document.getElementById('filter-input');
+    const adminTbody = document.getElementById('admin-tbody');
+    const listSummary = document.getElementById('list-summary');
+
+    let cachedGrades = [];
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function setBox(el, msg, kind) {
+      el.textContent = msg;
+      el.className = 'status ' + kind;
+    }
+
+    function clearBox(el) {
+      el.textContent = '';
+      el.className = 'status';
+    }
+
+    function generateStudentCode() {
+      const digits = '0123456789';
+      const letters = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
+      const buf = new Uint32Array(6);
+      crypto.getRandomValues(buf);
+      const numPart = [0, 1, 2, 3].map(i => digits[buf[i] % digits.length]).join('');
+      const alphaPart = [4, 5].map(i => letters[buf[i] % letters.length]).join('');
+      return `MK-${numPart}-${alphaPart}`;
+    }
+
+    function setSignedOutUI() {
+      cachedGrades = [];
+      adminTbody.innerHTML = '';
+      adminSection.classList.add('hidden');
+      logoutBtn.classList.add('hidden');
+      emailBadge.classList.add('hidden');
+      emailBadge.textContent = '';
+      loginSection.classList.remove('hidden');
+    }
+
+    async function setSignedInUI(user) {
+      if (!user || user.email !== ALLOWED_ADMIN_EMAIL) {
+        await supabaseClient.auth.signOut();
+        setSignedOutUI();
+        setBox(loginStatus, '허용된 관리자 계정이 아닙니다.', 'err');
+        return;
+      }
+      loginSection.classList.add('hidden');
+      adminSection.classList.remove('hidden');
+      logoutBtn.classList.remove('hidden');
+      emailBadge.textContent = user.email;
+      emailBadge.classList.remove('hidden');
+      clearBox(loginStatus);
+
+      const dateInput = document.getElementById('exam-date');
+      if (!dateInput.value) dateInput.value = new Date().toISOString().slice(0, 10);
+      await loadGrades();
+    }
+
+    function renderGrades() {
+      const q = filterInput.value.trim().toLowerCase();
+      const filtered = q
+        ? cachedGrades.filter(r =>
+            (r.student_name || '').toLowerCase().includes(q) ||
+            (r.student_code || '').toLowerCase().includes(q) ||
+            (r.subject || '').toLowerCase().includes(q) ||
+            (r.exam_type || '').toLowerCase().includes(q)
+          )
+        : cachedGrades;
+
+      listSummary.textContent = `표시 ${filtered.length}건 / 전체 불러온 기록 ${cachedGrades.length}건 (최대 200건 조회 제한)`;
+
+      if (!filtered.length) {
+        adminTbody.innerHTML = `<tr><td colspan="8" style="text-align:center; color:#5C5B57; padding:24px;">등록된 성적 기록이 없습니다.</td></tr>`;
+        return;
+      }
+
+      adminTbody.innerHTML = filtered
+        .map(row => `
+          <tr>
+            <td><span class="code-pill">${escapeHtml(row.student_code)}</span></td>
+            <td style="white-space:nowrap; font-weight:600;">${escapeHtml(row.student_name)}</td>
+            <td style="white-space:nowrap;">${escapeHtml(row.subject)}</td>
+            <td style="white-space:nowrap;">${escapeHtml((row.exam_date || '').slice(0, 10))}</td>
+            <td style="white-space:nowrap;">${escapeHtml(row.exam_type)}</td>
+            <td style="white-space:nowrap;"><strong>${escapeHtml(row.score)}/${escapeHtml(row.max_score)}</strong> <span class="muted">(목표 ${escapeHtml(row.target_score)})</span></td>
+            <td style="min-width:200px;">${escapeHtml(row.feedback || '-')}</td>
+            <td><button type="button" class="btn-danger" data-delete-id="${escapeHtml(row.id)}">삭제</button></td>
+          </tr>
+        `)
+        .join('');
+    }
+
+    async function loadGrades() {
+      const { data, error } = await supabaseClient
+        .from('grades')
+        .select('id, student_code, student_name, subject, exam_date, exam_type, score, max_score, target_score, feedback, created_at')
+        .order('exam_date', { ascending: false })
+        .order('id', { ascending: false })
+        .limit(200);
+
+      if (error) {
+        setBox(formStatus, '목록을 불러오지 못했습니다: ' + error.message, 'err');
+        return;
+      }
+      cachedGrades = data || [];
+      renderGrades();
+    }
+
+    loginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      clearBox(loginStatus);
+      loginBtn.disabled = true;
+      loginBtn.textContent = '로그인 중...';
+
+      const email = document.getElementById('login-email').value.trim();
+      const password = document.getElementById('login-password').value;
+
+      const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+
+      loginBtn.disabled = false;
+      loginBtn.textContent = '로그인';
+
+      if (error) {
+        setBox(loginStatus, '로그인 실패: 이메일 또는 비밀번호를 확인해 주세요.', 'err');
+        return;
+      }
+      document.getElementById('login-password').value = '';
+      await setSignedInUI(data.user);
+    });
+
+    logoutBtn.addEventListener('click', async () => {
+      await supabaseClient.auth.signOut();
+      setSignedOutUI();
+    });
+
+    genCodeBtn.addEventListener('click', () => {
+      document.getElementById('student-code').value = generateStudentCode();
+    });
+
+    gradeForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      clearBox(formStatus);
+
+      const code = document.getElementById('student-code').value.trim().toUpperCase();
+      if (!/^[A-Z0-9_-]{6,32}$/.test(code)) {
+        setBox(formStatus, '학생 코드는 영문 대문자·숫자·하이픈(-) 6~32자여야 합니다.', 'err');
+        return;
+      }
+
+      const payload = {
+        student_code: code,
+        student_name: document.getElementById('student-name').value.trim(),
+        subject: document.getElementById('subject').value.trim(),
+        exam_date: document.getElementById('exam-date').value,
+        exam_type: document.getElementById('exam-type').value.trim(),
+        score: Number(document.getElementById('score').value),
+        max_score: Number(document.getElementById('max-score').value),
+        target_score: Number(document.getElementById('target-score').value),
+        feedback: document.getElementById('feedback').value.trim() || null
+      };
+
+      saveBtn.disabled = true;
+      saveBtn.textContent = '저장 중...';
+
+      const { error } = await supabaseClient.from('grades').insert([payload]);
+
+      saveBtn.disabled = false;
+      saveBtn.textContent = '성적 저장하기';
+
+      if (error) {
+        setBox(formStatus, '저장 실패: ' + error.message, 'err');
+        return;
+      }
+
+      setBox(formStatus, `저장되었습니다! (${payload.student_name} · ${payload.student_code})`, 'ok');
+      document.getElementById('exam-type').value = '';
+      document.getElementById('score').value = '';
+      document.getElementById('feedback').value = '';
+      await loadGrades();
+    });
+
+    adminTbody.addEventListener('click', async (e) => {
+      const btn = e.target.closest('button[data-delete-id]');
+      if (!btn) return;
+      const id = Number(btn.getAttribute('data-delete-id'));
+      if (!confirm('이 성적 기록을 삭제하시겠습니까? 삭제 후 복구할 수 없습니다.')) return;
+
+      const { error } = await supabaseClient.from('grades').delete().eq('id', id);
+      if (error) {
+        setBox(formStatus, '삭제 실패: ' + error.message, 'err');
+        return;
+      }
+      setBox(formStatus, '성적 기록이 삭제되었습니다.', 'ok');
+      await loadGrades();
+    });
+
+    filterInput.addEventListener('input', renderGrades);
+    refreshBtn.addEventListener('click', loadGrades);
+
+    supabaseClient.auth.getSession().then(({ data }) => {
+      if (data && data.session && data.session.user) {
+        setSignedInUI(data.session.user);
+      } else {
+        setSignedOutUI();
+      }
+    });
+  </script>
+</body>
+</html>

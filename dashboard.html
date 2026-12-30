@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>학생 성적 조회 | 김민철 (Mincheol Kim) 과외</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg: #FAF9F6;
+      --surface: #FFFFFF;
+      --text: #1A1A1A;
+      --text-muted: #5C5B57;
+      --accent: #1E3A34;
+      --accent-hover: #152B26;
+      --accent-soft: #EAF0EE;
+      --border: #E5E2DC;
+      --pos: #1E6B4B;
+      --pos-bg: #EBF5F0;
+      --neg: #A63A32;
+      --neg-bg: #FCEEEB;
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(250, 249, 246, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      text-decoration: none;
+      color: var(--text);
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand span.en {
+      font-family: "Newsreader", Georgia, serif;
+      font-weight: 400;
+      font-style: italic;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .nav-back {
+      text-decoration: none;
+      color: var(--accent);
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 7px 14px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .nav-back:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    main {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 40px 24px 72px;
+    }
+
+    .eyebrow {
+      font-family: "Newsreader", Georgia, serif;
+      font-style: italic;
+      color: var(--accent);
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: clamp(1.75rem, 3vw, 2.25rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      max-width: 620px;
+    }
+
+    .lookup-card {
+      margin-top: 28px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+    }
+
+    .lookup-form {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .lookup-input {
+      flex: 1 1 260px;
+      padding: 13px 16px;
+      font-size: 1rem;
+      font-family: "Pretendard", monospace;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg);
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .lookup-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(30, 58, 52, 0.12);
+    }
+
+    .btn-primary {
+      padding: 13px 26px;
+      background: var(--accent);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, opacity 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .lookup-hint {
+      margin-top: 12px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .status-box {
+      margin-top: 16px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    .status-box.error {
+      display: block;
+      background: var(--neg-bg);
+      color: var(--neg);
+      border: 1px solid rgba(166, 58, 50, 0.25);
+    }
+
+    .status-box.info {
+      display: block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(30, 58, 52, 0.2);
+    }
+
+    #dashboard-content { margin-top: 32px; display: none; }
+
+    .student-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 18px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .student-name { font-size: 1.4rem; font-weight: 700; letter-spacing: -0.02em; }
+    .student-meta { font-size: 0.88rem; color: var(--text-muted); }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+    }
+
+    .kpi-label { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 8px; font-weight: 500; }
+    .kpi-value { font-family: "Newsreader", Georgia, serif; font-size: 2rem; font-weight: 600; letter-spacing: -0.02em; color: var(--text); line-height: 1.15; }
+    .kpi-sub { margin-top: 6px; font-size: 0.82rem; color: var(--text-muted); }
+
+    .badge-delta { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; }
+    .badge-delta.pos { background: var(--pos-bg); color: var(--pos); }
+    .badge-delta.neg { background: var(--neg-bg); color: var(--neg); }
+    .badge-delta.flat { background: var(--bg); color: var(--text-muted); }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .panel-title { font-size: 1.12rem; font-weight: 700; letter-spacing: -0.02em; }
+
+    .filter-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    .tab-btn {
+      padding: 6px 14px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--bg);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .tab-btn.active { background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
+
+    .chart-wrap { position: relative; height: 320px; width: 100%; }
+
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+    table { width: 100%; border-collapse: collapse; min-width: 680px; font-size: 0.92rem; }
+
+    th {
+      text-align: left;
+      padding: 12px 14px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+      white-space: nowrap;
+    }
+
+    td { padding: 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+
+    .score-cell { font-weight: 600; white-space: nowrap; }
+    .score-pct { font-size: 0.82rem; color: var(--text-muted); margin-left: 4px; font-weight: 400; }
+
+    .subject-tag {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .feedback-text { color: #2E2E2B; line-height: 1.55; min-width: 220px; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px;
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 720px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+      main { padding: 28px 16px 56px; }
+      .lookup-card, .panel { padding: 18px; }
+      .chart-wrap { height: 260px; }
+      .btn-primary { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a href="index.html" class="brand">김민철 <span class="en">Mincheol Kim</span></a>
+      <a href="index.html" class="nav-back">← 홈페이지로</a>
+    </div>
+  </header>
+
+  <main>
+    <p class="eyebrow">Student Progress Portal</p>
+    <h1>학생 성적 추이 대시보드</h1>
+    <p class="subtitle">
+      학부모님께 개별 안내해 드린 고유 학생 코드를 입력하시면, 해당 학생의 시험 점수 추이와 선생님 피드백을 안전하게 확인하실 수 있습니다.
+    </p>
+
+    <section class="lookup-card" aria-label="학생 코드 조회">
+      <form id="lookup-form" class="lookup-form">
+        <input
+          type="text"
+          id="student-code-input"
+          class="lookup-input"
+          placeholder="학생 코드 입력 (예: MK-7842-AB)"
+          maxlength="32"
+          autocomplete="off"
+          spellcheck="false"
+          required
+        />
+        <button type="submit" id="lookup-btn" class="btn-primary">성적 조회하기</button>
+      </form>
+      <p class="lookup-hint">
+        보안을 위해 코드가 정확히 일치하는 학생의 기록만 조회됩니다. (체험용 데모 코드: <strong>MK-DEMO-01</strong>)
+      </p>
+      <div id="status-box" class="status-box" role="status" aria-live="polite"></div>
+    </section>
+
+    <section id="dashboard-content" aria-live="polite">
+      <div class="student-banner">
+        <div>
+          <div id="student-name" class="student-name"></div>
+          <div id="student-meta" class="student-meta"></div>
+        </div>
+        <button type="button" id="reset-btn" class="tab-btn">다른 코드 조회</button>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">최근 점수 (환산 %)</div>
+          <div id="kpi-latest" class="kpi-value">-</div>
+          <div id="kpi-latest-sub" class="kpi-sub">-</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">직전 시험 대비 증감</div>
+          <div id="kpi-delta" class="kpi-value">-</div>
+          <div id="kpi-delta-sub" class="kpi-sub">-</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">목표 대비 달성률</div>
+          <div id="kpi-target" class="kpi-value">-</div>
+          <div id="kpi-target-sub" class="kpi-sub">-</div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">성적 추이 그래프</h2>
+          <div id="subject-tabs" class="filter-tabs" role="tablist" aria-label="과목 필터"></div>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="score-chart"></canvas>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">상세 성적 및 선생님 피드백</h2>
+          <span id="record-count" class="student-meta"></span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>시험일</th>
+                <th>과목</th>
+                <th>시험 유형</th>
+                <th>점수 (환산)</th>
+                <th>목표</th>
+                <th>선생님 피드백</th>
+              </tr>
+            </thead>
+            <tbody id="grades-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    김민철 (Mincheol Kim) · 국제학교·AP 전문 수학·과학 과외 · © 2026 All rights reserved.
+  </footer>
+
+  <script>
+    const SUPABASE_URL = 'https://vofzhqcwvhfscjkrrvez.supabase.co';
+    const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_oSBMmSGjhRw9LSz9XFE2gw_HXZM63z2';
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+      auth: { persistSession: false, autoRefreshToken: false }
+    });
+
+    const lookupForm = document.getElementById('lookup-form');
+    const codeInput = document.getElementById('student-code-input');
+    const lookupBtn = document.getElementById('lookup-btn');
+    const statusBox = document.getElementById('status-box');
+    const dashboardContent = document.getElementById('dashboard-content');
+    const resetBtn = document.getElementById('reset-btn');
+    const subjectTabs = document.getElementById('subject-tabs');
+    const gradesTbody = document.getElementById('grades-tbody');
+
+    let allRows = [];
+    let currentSubject = 'ALL';
+    let scoreChart = null;
+    let lastRequestTime = 0;
+    const REQUEST_COOLDOWN_MS = 2000;
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function toPercent(score, maxScore) {
+      const s = Number(score);
+      const m = Number(maxScore) || 100;
+      if (!isFinite(s) || m <= 0) return 0;
+      return (s / m) * 100;
+    }
+
+    function showStatus(message, type) {
+      statusBox.textContent = message;
+      statusBox.className = 'status-box ' + type;
+    }
+
+    function clearStatus() {
+      statusBox.textContent = '';
+      statusBox.className = 'status-box';
+    }
+
+    function formatDate(isoDate) {
+      if (!isoDate) return '-';
+      return isoDate.slice(0, 10);
+    }
+
+    function renderSubjectTabs() {
+      const subjects = ['ALL', ...new Set(allRows.map(r => r.subject))];
+      subjectTabs.innerHTML = '';
+      subjects.forEach(subj => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'tab-btn' + (subj === currentSubject ? ' active' : '');
+        btn.textContent = subj === 'ALL' ? '전체 과목' : subj;
+        btn.addEventListener('click', () => {
+          currentSubject = subj;
+          renderSubjectTabs();
+          renderFilteredView();
+        });
+        subjectTabs.appendChild(btn);
+      });
+    }
+
+    function getFilteredRows() {
+      if (currentSubject === 'ALL') return allRows;
+      return allRows.filter(r => r.subject === currentSubject);
+    }
+
+    function renderKPIs(rows) {
+      if (!rows.length) {
+        document.getElementById('kpi-latest').textContent = '-';
+        document.getElementById('kpi-latest-sub').textContent = '기록 없음';
+        document.getElementById('kpi-delta').textContent = '-';
+        document.getElementById('kpi-delta-sub').textContent = '-';
+        document.getElementById('kpi-target').textContent = '-';
+        document.getElementById('kpi-target-sub').textContent = '-';
+        return;
+      }
+
+      const latest = rows[rows.length - 1];
+      const latestPct = toPercent(latest.score, latest.max_score);
+      const targetPct = toPercent(latest.target_score, latest.max_score);
+
+      document.getElementById('kpi-latest').textContent = latestPct.toFixed(1) + '%';
+      document.getElementById('kpi-latest-sub').textContent = `${latest.score}/${latest.max_score} · ${latest.exam_type}`;
+
+      if (rows.length >= 2) {
+        const prev = rows[rows.length - 2];
+        const prevPct = toPercent(prev.score, prev.max_score);
+        const diff = latestPct - prevPct;
+        const sign = diff > 0 ? '+' : '';
+        document.getElementById('kpi-delta').textContent = `${sign}${diff.toFixed(1)}%p`;
+        const cls = diff > 0.05 ? 'pos' : diff < -0.05 ? 'neg' : 'flat';
+        const label = diff > 0.05 ? '상승' : diff < -0.05 ? '하락' : '유지';
+        document.getElementById('kpi-delta-sub').innerHTML = `<span class="badge-delta ${cls}">${label}</span> 직전 ${prevPct.toFixed(1)}% 대비`;
+      } else {
+        document.getElementById('kpi-delta').textContent = '-';
+        document.getElementById('kpi-delta-sub').textContent = '비교할 직전 시험 없음';
+      }
+
+      const achievement = targetPct > 0 ? (latestPct / targetPct) * 100 : 0;
+      document.getElementById('kpi-target').textContent = achievement.toFixed(1) + '%';
+      document.getElementById('kpi-target-sub').textContent = `목표 ${latest.target_score}/${latest.max_score} (${targetPct.toFixed(0)}%) 기준`;
+    }
+
+    function renderChart(rows) {
+      const ctx = document.getElementById('score-chart').getContext('2d');
+      if (scoreChart) scoreChart.destroy();
+
+      const labels = rows.map(r => `${formatDate(r.exam_date).slice(5)} ${r.exam_type}`);
+      const scoreData = rows.map(r => Number(toPercent(r.score, r.max_score).toFixed(1)));
+      const targetData = rows.map(r => Number(toPercent(r.target_score, r.max_score).toFixed(1)));
+
+      scoreChart = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels,
+          datasets: [
+            {
+              label: '시험 점수 (환산 %)',
+              data: scoreData,
+              borderColor: '#1E3A34',
+              backgroundColor: 'rgba(30, 58, 52, 0.08)',
+              borderWidth: 2.5,
+              pointRadius: 5,
+              pointHoverRadius: 7,
+              pointBackgroundColor: '#1E3A34',
+              pointBorderColor: '#FFFFFF',
+              pointBorderWidth: 2,
+              tension: 0.25,
+              fill: true
+            },
+            {
+              label: '목표 점수 (%)',
+              data: targetData,
+              borderColor: '#A09B91',
+              borderWidth: 2,
+              borderDash: [6, 5],
+              pointRadius: 0,
+              pointHoverRadius: 0,
+              fill: false
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: {
+              position: 'top',
+              align: 'end',
+              labels: { usePointStyle: true, boxWidth: 8, color: '#5C5B57', font: { family: 'Pretendard, sans-serif', size: 12 } }
+            },
+            tooltip: {
+              backgroundColor: '#1A1A1A',
+              titleFont: { family: 'Pretendard, sans-serif', size: 12 },
+              bodyFont: { family: 'Pretendard, sans-serif', size: 12 },
+              padding: 10,
+              callbacks: {
+                afterLabel(context) {
+                  if (context.datasetIndex !== 0) return '';
+                  const row = rows[context.dataIndex];
+                  return `원점수: ${row.score}/${row.max_score} (${row.subject})`;
+                }
+              }
+            }
+          },
+          scales: {
+            y: {
+              min: 0,
+              max: 105,
+              ticks: { stepSize: 20, callback: v => (v <= 100 ? v + '%' : ''), color: '#5C5B57', font: { family: 'Pretendard, sans-serif', size: 11 } },
+              grid: { color: '#ECE9E3' }
+            },
+            x: {
+              ticks: { color: '#5C5B57', maxRotation: 25, font: { family: 'Pretendard, sans-serif', size: 11 } },
+              grid: { display: false }
+            }
+          }
+        }
+      });
+    }
+
+    function renderTable(rows) {
+      const sorted = [...rows].sort((a, b) => {
+        if (a.exam_date === b.exam_date) return b.id - a.id;
+        return b.exam_date.localeCompare(a.exam_date);
+      });
+
+      document.getElementById('record-count').textContent = `총 ${sorted.length}건`;
+
+      gradesTbody.innerHTML = sorted
+        .map(row => {
+          const pct = toPercent(row.score, row.max_score).toFixed(1);
+          const targetPct = toPercent(row.target_score, row.max_score).toFixed(0);
+          return `
+            <tr>
+              <td style="white-space:nowrap;">${escapeHtml(formatDate(row.exam_date))}</td>
+              <td><span class="subject-tag">${escapeHtml(row.subject)}</span></td>
+              <td style="white-space:nowrap;">${escapeHtml(row.exam_type)}</td>
+              <td class="score-cell">${escapeHtml(row.score)} / ${escapeHtml(row.max_score)}<span class="score-pct">(${pct}%)</span></td>
+              <td style="white-space:nowrap; color:#5C5B57;">${escapeHtml(row.target_score)} (${targetPct}%)</td>
+              <td class="feedback-text">${escapeHtml(row.feedback || '-')}</td>
+            </tr>
+          `;
+        })
+        .join('');
+    }
+
+    function renderFilteredView() {
+      const rows = getFilteredRows();
+      renderKPIs(rows);
+      renderChart(rows);
+      renderTable(rows);
+    }
+
+    lookupForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      clearStatus();
+
+      const rawCode = codeInput.value.trim().toUpperCase();
+      if (!rawCode || rawCode.length < 6 || rawCode.length > 32) {
+        dashboardContent.style.display = 'none';
+        allRows = [];
+        showStatus('유효한 학생 코드를 입력해 주세요. (6~32자)', 'error');
+        return;
+      }
+
+      if (!/^[A-Z0-9_-]+$/.test(rawCode)) {
+        dashboardContent.style.display = 'none';
+        allRows = [];
+        showStatus('학생 코드는 영문 대문자, 숫자, 하이픈(-), 밑줄(_)만 입력할 수 있습니다.', 'error');
+        return;
+      }
+
+      const now = Date.now();
+      if (now - lastRequestTime < REQUEST_COOLDOWN_MS) {
+        showStatus('잠시 후 다시 시도해 주세요. (과도한 조회 요청 방지)', 'info');
+        return;
+      }
+      lastRequestTime = now;
+
+      lookupBtn.disabled = true;
+      lookupBtn.textContent = '조회 중...';
+
+      try {
+        const { data, error } = await supabaseClient.rpc('get_student_grades', { p_code: rawCode });
+        if (error) throw error;
+
+        if (!data || data.length === 0) {
+          allRows = [];
+          dashboardContent.style.display = 'none';
+          showStatus('일치하는 학생 코드의 성적 기록이 없습니다. 코드를 다시 확인해 주세요.', 'error');
+          return;
+        }
+
+        allRows = data;
+        currentSubject = 'ALL';
+        document.getElementById('student-name').textContent = allRows[0].student_name + ' 학생';
+        document.getElementById('student-meta').textContent =
+          `조회된 평가 기록 ${allRows.length}건 · 최신 시험일 ${formatDate(allRows[allRows.length - 1].exam_date)}`;
+
+        dashboardContent.style.display = 'block';
+        renderSubjectTabs();
+        renderFilteredView();
+        showStatus('성적 기록을 안전하게 불러왔습니다.', 'info');
+      } catch (err) {
+        console.error(err);
+        allRows = [];
+        dashboardContent.style.display = 'none';
+        showStatus('조회 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.', 'error');
+      } finally {
+        lookupBtn.disabled = false;
+        lookupBtn.textContent = '성적 조회하기';
+      }
+    });
+
+    resetBtn.addEventListener('click', () => {
+      allRows = [];
+      dashboardContent.style.display = 'none';
+      codeInput.value = '';
+      clearStatus();
+      codeInput.focus();
+    });
+  </script>
+</body>
+</html>
